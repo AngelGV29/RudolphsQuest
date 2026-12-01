@@ -17,14 +17,9 @@ if (
     exit;
 }
 
-if (
-    !TimerEnabled
-    || !TimerRunning
-    || LevelCompleted
-)
-{
-    exit;
-}
+if (LevelCompleted) exit;
+AttemptSteps++;
+if (!TimerEnabled || !TimerRunning) exit;
 
 //Un nivel configurado con cero segundos expira inmediatamente
 if (TimeSeconds <= 0)

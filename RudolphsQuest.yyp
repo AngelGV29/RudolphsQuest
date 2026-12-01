@@ -3,6 +3,7 @@
   "%Name":"RudolphsQuest",
   "AudioGroups":[
     {"$GMAudioGroup":"v1","%Name":"audiogroup_default","exportDir":"","name":"audiogroup_default","resourceType":"GMAudioGroup","resourceVersion":"2.0","targets":-1,},
+    {"$GMAudioGroup":"v1","%Name":"audiogroup_music","exportDir":"","name":"audiogroup_music","resourceType":"GMAudioGroup","resourceVersion":"2.0","targets":-1,},
   ],
   "configs":{
     "children":[],
@@ -84,6 +85,16 @@
   },
   "name":"RudolphsQuest",
   "resources":[
+    {"id":{"name":"objMenuController","path":"objects/objMenuController/objMenuController.yy",},},
+    {"id":{"name":"rmMainMenu","path":"rooms/rmMainMenu/rmMainMenu.yy",},},
+    {"id":{"name":"rmLevelSelect","path":"rooms/rmLevelSelect/rmLevelSelect.yy",},},
+    {"id":{"name":"scrSaveSlots","path":"scripts/scrSaveSlots/scrSaveSlots.yy",},},
+    {"id":{"name":"scrLevelProgress","path":"scripts/scrLevelProgress/scrLevelProgress.yy",},},
+    {"id":{"name":"objEmerald","path":"objects/objEmerald/objEmerald.yy",},},
+    {"id":{"name":"objLevelGoal","path":"objects/objLevelGoal/objLevelGoal.yy",},},
+    {"id":{"name":"objPauseController","path":"objects/objPauseController/objPauseController.yy",},},
+    {"id":{"name":"scrSettingsAudio","path":"scripts/scrSettingsAudio/scrSettingsAudio.yy",},},
+    {"id":{"name":"scrSettingsControls","path":"scripts/scrSettingsControls/scrSettingsControls.yy",},},
     {"id":{"name":"objBlock","path":"objects/objBlock/objBlock.yy",},},
     {"id":{"name":"objBlockFragment","path":"objects/objBlockFragment/objBlockFragment.yy",},},
     {"id":{"name":"objBlockRewardEffect","path":"objects/objBlockRewardEffect/objBlockRewardEffect.yy",},},
@@ -213,6 +224,8 @@
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
+    {"roomId":{"name":"rmMainMenu","path":"rooms/rmMainMenu/rmMainMenu.yy",},},
+    {"roomId":{"name":"rmLevelSelect","path":"rooms/rmLevelSelect/rmLevelSelect.yy",},},
     {"roomId":{"name":"rmTest05","path":"rooms/rmTest05/rmTest05.yy",},},
     {"roomId":{"name":"rmTest06","path":"rooms/rmTest06/rmTest06.yy",},},
     {"roomId":{"name":"rmTest04","path":"rooms/rmTest04/rmTest04.yy",},},

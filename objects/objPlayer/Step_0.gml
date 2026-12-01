@@ -3,33 +3,29 @@
 //1. Comprobar entradas
 
 //Caminar
-var LeftHeld = keyboard_check(ord("A"));
-var RightHeld = keyboard_check(ord("D"));
+var LeftHeld = GameActionActive(GAME_ACTION.LEFT);
+var RightHeld = GameActionActive(GAME_ACTION.RIGHT);
 
 //Correr
-var RunHeld = keyboard_check(vk_shift);
+var RunHeld = GameActionActive(GAME_ACTION.RUN);
 
 //Saltar
-var JumpHeld = keyboard_check(vk_space);
-var JumpPressed = keyboard_check_pressed(vk_space);
-var JumpReleased = keyboard_check_released(vk_space);
+var JumpHeld = GameActionActive(GAME_ACTION.JUMP);
+var JumpPressed = GameActionActive(GAME_ACTION.JUMP, true);
+var JumpReleased = PreviousJumpHeld && !JumpHeld;
+PreviousJumpHeld = JumpHeld;
 
 //Ataque con el martillo
-var HammerPressed = keyboard_check_pressed(ord("J")) || mouse_check_button_pressed(mb_left);
+var HammerPressed = GameActionActive(GAME_ACTION.HAMMER, true);
 
 //Recoger un enemigo
-var PickupPressed = keyboard_check_pressed(ord("K")) || mouse_check_button_pressed(mb_right);
+var PickupPressed = GameActionActive(GAME_ACTION.PICKUP, true);
 //Elegir el lanzamiento parabólico
-var ThrowUpHeld = keyboard_check(ord("W"));
+var ThrowUpHeld = GameActionActive(GAME_ACTION.THROW_UP);
 
 //Cálculos de dirección
 var MoveInput = RightHeld - LeftHeld;
 var InputMaxSpeed = 0;
-
-//TEMPORAL PARA PRUEBAS:
-if (keyboard_check_pressed(ord("R"))){
-    room_restart();
-}
 
 //Actualizar invulnerabilidad
 if (InvulnerabilityTimer > 0)

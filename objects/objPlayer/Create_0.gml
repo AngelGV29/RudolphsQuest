@@ -68,6 +68,7 @@ DeathTimer = 0;
 DeathResolved = false;
 //Control del sonido previo al reinicio
 GameOverStarted = false;
+PreviousJumpHeld = false;
 GameOverSound = -1;
 //Animación completa de muerte
 DeathSprite = sprPlayerDeadComplete;

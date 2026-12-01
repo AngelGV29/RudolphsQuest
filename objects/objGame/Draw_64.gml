@@ -1,5 +1,7 @@
 /// @description Muestra recursos acumulados y estadísticas del intento
 
+if (!instance_exists(objPlayer)) exit;
+
 //Conservar la configuración de dibujo anterior
 var PreviousColor = draw_get_color();
 var PreviousAlpha = draw_get_alpha();
@@ -93,6 +95,9 @@ if (instance_exists(Level))
         );
     }
 }
+
+if (ManagedLevel)
+    DrawLevelEmeralds(GuiWidth * 0.5, 42, AttemptEmeralds, SavedEmeralds);
 
 //Restaurar la configuración de dibujo
 draw_set_color(PreviousColor);

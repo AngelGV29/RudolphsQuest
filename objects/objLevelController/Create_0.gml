@@ -34,6 +34,7 @@ TimeSeconds = max(
 );
 
 TimerSteps = 0;
+AttemptSteps = 0;
 TimerRunning = TimerEnabled;
 
 //Resultado del nivel
@@ -134,6 +135,8 @@ CompleteLevel = function()
         * TimeBonusPerSecond;
 
     Game.AddScore(TimeBonusPoints);
+    var StepsPerSecond = max(1, game_get_speed(gamespeed_fps));
+    Game.FinishSavedLevel(ceil((AttemptSteps + 1) / StepsPerSecond));
 
     return true;
 };

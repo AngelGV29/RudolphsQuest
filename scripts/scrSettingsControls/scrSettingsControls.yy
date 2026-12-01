@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scrSettingsControls",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scrSettingsControls",
+  "parent":{"name":"Scripts","path":"folders/Scripts.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

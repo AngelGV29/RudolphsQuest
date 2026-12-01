@@ -8,8 +8,16 @@ if (instance_number(objGame) > 1)
 }
 
 persistent = true;
+SettingsAudioBoot();
+SettingsInputBoot();
 //Evitar resolver dos veces una muerte en el mismo intento
 PlayerDeathProcessed = false;
+ManagedLevel = false;
+LevelNumber = 0;
+SavedEmeralds = [false, false, false];
+AttemptEmeralds = [false, false, false];
+AttemptEmeraldCount = 0;
+AttemptStart = { Score: 0, Coins: 0, Diamonds: 0, Lives: 0 };
 
 //Recursos acumulados
 Score = 0;
@@ -54,6 +62,81 @@ ResetLevelStats = function()
     LevelScore = 0;
     LevelCoins = 0;
     LevelDiamonds = 0;
+    AttemptEmeralds = [false, false, false];
+    AttemptEmeraldCount = 0;
+};
+
+BeginAttempt = function()
+{
+    ResetLevelStats();
+    PlayerDeathProcessed = false;
+    AttemptStart = { Score: Score, Coins: Coins, Diamonds: Diamonds, Lives: Lives };
+};
+
+DiscardAttempt = function()
+{
+    Score = AttemptStart.Score;
+    Coins = AttemptStart.Coins;
+    Diamonds = AttemptStart.Diamonds;
+    Lives = AttemptStart.Lives;
+    ResetLevelStats();
+};
+
+RestartAttempt = function()
+{
+    if (PlayerDeathProcessed) return;
+    DiscardAttempt();
+    room_restart();
+};
+
+LeaveAttempt = function()
+{
+    if (!ManagedLevel || PlayerDeathProcessed) return;
+    DiscardAttempt();
+    global.ActiveSaveData.Score = Score;
+    global.ActiveSaveData.Coins = Coins;
+    global.ActiveSaveData.Diamonds = Diamonds;
+    global.ActiveSaveData.Lives = Lives;
+    global.ActiveLevelNumber = 0;
+    global.ActiveLevelRoom = noone;
+    room_goto(rmLevelSelect);
+};
+
+CollectEmerald = function(EmeraldId)
+{
+    if (PlayerDeathProcessed || EmeraldId < 1 || EmeraldId > 3 || floor(EmeraldId) != EmeraldId)
+        return false;
+    var Index = EmeraldId - 1;
+    if (AttemptEmeralds[Index]) return false;
+    AttemptEmeralds[Index] = true;
+    AttemptEmeraldCount++;
+    if (AttemptEmeraldCount == 1) AddScore(400);
+    else if (AttemptEmeraldCount == 2) AddScore(800);
+    else AddLives(1);
+    return true;
+};
+
+FinishSavedLevel = function(ElapsedSeconds)
+{
+    if (!ManagedLevel || PlayerDeathProcessed) return;
+    var Data = global.ActiveSaveData;
+    var Attempt = {
+        Score: LevelScore,
+        Coins: LevelCoins,
+        Diamonds: LevelDiamonds,
+        Time: ElapsedSeconds,
+        Emeralds: [AttemptEmeralds[0], AttemptEmeralds[1], AttemptEmeralds[2]]
+    };
+    var Marks = LevelProgressWin(Data, LevelNumber, Attempt);
+    Data.Score = Score;
+    Data.Coins = Coins;
+    Data.Diamonds = Diamonds;
+    Data.Lives = Lives;
+    var Saved = SaveSlotWrite(global.ActiveSaveSlot, Data);
+    global.PendingLevelOutcome = { GameOver: false, Saved: Saved, Attempt: Attempt, Marks: Marks };
+    global.ActiveLevelNumber = 0;
+    global.ActiveLevelRoom = noone;
+    room_goto(rmLevelSelect);
 };
 
 //Añadir puntaje acumulado y del intento
@@ -197,9 +280,17 @@ ResetRun = function()
     ResetLevelStats();
 };
 
-//Fin de partida provisional para pruebas
+//Conservar el archivo al agotar las vidas
 GameOver = function()
 {
+    if (ManagedLevel)
+    {
+        global.PendingLevelOutcome = { GameOver: true };
+        global.ActiveLevelNumber = 0;
+        global.ActiveLevelRoom = noone;
+        room_goto(rmLevelSelect);
+        return;
+    }
     show_debug_message(
         "GAME OVER: se agotaron las vidas. Reiniciando partida."
     );
