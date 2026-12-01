@@ -3,8 +3,8 @@
   "%Name":"sprLifeLeechBatWaking",
   "bboxMode":0,
   "bbox_bottom":15,
-  "bbox_left":0,
-  "bbox_right":14,
+  "bbox_left":1,
+  "bbox_right":15,
   "bbox_top":8,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -12,15 +12,15 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"6d807c90-bae1-4f49-8d1d-44b22871f180","name":"6d807c90-bae1-4f49-8d1d-44b22871f180","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"ef9e666d-1654-45f9-a18e-7479cff25858","name":"ef9e666d-1654-45f9-a18e-7479cff25858","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"7d690ac4-8824-4dc6-a063-562a386bdf57","name":"7d690ac4-8824-4dc6-a063-562a386bdf57","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"e4fe9903-8c7f-424e-8685-8999d44e102b","name":"e4fe9903-8c7f-424e-8685-8999d44e102b","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
   "height":16,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"eacbbef7-9e3f-4165-b3d6-65347678b82c","blendMode":0,"displayName":"default","isLocked":false,"name":"eacbbef7-9e3f-4165-b3d6-65347678b82c","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"af5480d5-50e9-4b03-94e3-40d822f30de4","blendMode":0,"displayName":"default","isLocked":false,"name":"af5480d5-50e9-4b03-94e3-40d822f30de4","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"sprLifeLeechBatWaking",
   "nineSlice":null,
@@ -70,11 +70,11 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"6d807c90-bae1-4f49-8d1d-44b22871f180","path":"sprites/sprLifeLeechBatWaking/sprLifeLeechBatWaking.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"316bb182-2946-4507-bb0f-a84e62bf7fc6","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"7d690ac4-8824-4dc6-a063-562a386bdf57","path":"sprites/sprLifeLeechBatWaking/sprLifeLeechBatWaking.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"59ffe902-169d-4340-8c4c-c9f30960e08b","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"ef9e666d-1654-45f9-a18e-7479cff25858","path":"sprites/sprLifeLeechBatWaking/sprLifeLeechBatWaking.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"e165a81d-76a4-4084-9970-3b0e6fb824c5","IsCreationKey":false,"Key":1.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"e4fe9903-8c7f-424e-8685-8999d44e102b","path":"sprites/sprLifeLeechBatWaking/sprLifeLeechBatWaking.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"5a86a1ee-6dad-44ce-8eaa-eecd7e1c6973","IsCreationKey":false,"Key":1.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,

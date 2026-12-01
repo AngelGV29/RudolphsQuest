@@ -65,6 +65,8 @@
     {"$GMFolder":"","%Name":"Salto","folderPath":"folders/Entidades/Vivos/Rudolph/Sonidos/Salto.yy","name":"Salto","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Escenas","folderPath":"folders/Escenas.yy","name":"Escenas","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Rooms","folderPath":"folders/Escenas/Rooms.yy","name":"Rooms","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Nivel 1","folderPath":"folders/Escenas/Rooms/Nivel 1.yy","name":"Nivel 1","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Background","folderPath":"folders/Escenas/Rooms/Nivel 1/Background.yy","name":"Background","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"TestBlocks","folderPath":"folders/Escenas/Rooms/TestBlocks.yy","name":"TestBlocks","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"TestItems","folderPath":"folders/Escenas/Rooms/TestItems.yy","name":"TestItems","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"TestLifeLeechBat","folderPath":"folders/Escenas/Rooms/TestLifeLeechBat.yy","name":"TestLifeLeechBat","resourceType":"GMFolder","resourceVersion":"2.0",},
@@ -81,7 +83,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.0.0.16",
+    "IDEVersion":"2026.1.1.34",
   },
   "name":"RudolphsQuest",
   "resources":[
@@ -157,6 +159,11 @@
     {"id":{"name":"sprBlockFragments","path":"sprites/sprBlockFragments/sprBlockFragments.yy",},},
     {"id":{"name":"sprBlockMask","path":"sprites/sprBlockMask/sprBlockMask.yy",},},
     {"id":{"name":"sprBreakableBlock","path":"sprites/sprBreakableBlock/sprBreakableBlock.yy",},},
+    {"id":{"name":"sprCapa1","path":"sprites/sprCapa1/sprCapa1.yy",},},
+    {"id":{"name":"sprCapa2","path":"sprites/sprCapa2/sprCapa2.yy",},},
+    {"id":{"name":"sprCapa3","path":"sprites/sprCapa3/sprCapa3.yy",},},
+    {"id":{"name":"sprCapaShader1","path":"sprites/sprCapaShader1/sprCapaShader1.yy",},},
+    {"id":{"name":"sprCapaShader2","path":"sprites/sprCapaShader2/sprCapaShader2.yy",},},
     {"id":{"name":"sprCoinPlaceholder","path":"sprites/sprCoinPlaceholder/sprCoinPlaceholder.yy",},},
     {"id":{"name":"sprCollisionTiles","path":"sprites/sprCollisionTiles/sprCollisionTiles.yy",},},
     {"id":{"name":"sprDiamondPlaceholder","path":"sprites/sprDiamondPlaceholder/sprDiamondPlaceholder.yy",},},
@@ -224,6 +231,7 @@
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
+
     {"roomId":{"name":"rmMainMenu","path":"rooms/rmMainMenu/rmMainMenu.yy",},},
     {"roomId":{"name":"rmLevelSelect","path":"rooms/rmLevelSelect/rmLevelSelect.yy",},},
     {"roomId":{"name":"rmTest05","path":"rooms/rmTest05/rmTest05.yy",},},
