@@ -15,11 +15,11 @@
     {"$GMFolder":"","%Name":"Aceptar menu","folderPath":"folders/Audio/Aceptar menu.yy","name":"Aceptar menu","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Activacion de bloque","folderPath":"folders/Audio/Activacion de bloque.yy","name":"Activacion de bloque","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Cabezazo a un solido","folderPath":"folders/Audio/Cabezazo a un solido.yy","name":"Cabezazo a un solido","resourceType":"GMFolder","resourceVersion":"2.0",},
-    {"$GMFolder":"","%Name":"Martillo Impacto","folderPath":"folders/Audio/Martillo Impacto.yy","name":"Martillo Impacto","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Impacto enemigo","folderPath":"folders/Audio/Impacto enemigo.yy","name":"Impacto enemigo","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Inicio del juego","folderPath":"folders/Audio/Inicio del juego.yy","name":"Inicio del juego","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Juego ganado","folderPath":"folders/Audio/Juego ganado.yy","name":"Juego ganado","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Juego terminado","folderPath":"folders/Audio/Juego terminado.yy","name":"Juego terminado","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Martillo Impacto","folderPath":"folders/Audio/Martillo Impacto.yy","name":"Martillo Impacto","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Obtener una vida extra","folderPath":"folders/Audio/Obtener una vida extra.yy","name":"Obtener una vida extra","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Pausa","folderPath":"folders/Audio/Pausa.yy","name":"Pausa","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Rechazar menu","folderPath":"folders/Audio/Rechazar menu.yy","name":"Rechazar menu","resourceType":"GMFolder","resourceVersion":"2.0",},
@@ -99,7 +99,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.1.1.34",
+    "IDEVersion":"2026.0.0.16",
   },
   "name":"RudolphsQuest",
   "resources":[
