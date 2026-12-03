@@ -145,6 +145,7 @@
     {"id":{"name":"sndPickUpTheEnemy","path":"sounds/sndPickUpTheEnemy/sndPickUpTheEnemy.yy",},},
     {"id":{"name":"sndThrowEnemy","path":"sounds/sndThrowEnemy/sndThrowEnemy.yy",},},
     {"id":{"name":"MapaSprite","path":"sprites/MapaSprite/MapaSprite.yy",},},
+    {"id":{"name":"MapaSpriteFondo","path":"sprites/MapaSpriteFondo/MapaSpriteFondo.yy",},},
     {"id":{"name":"sprBlockFragments","path":"sprites/sprBlockFragments/sprBlockFragments.yy",},},
     {"id":{"name":"sprBlockMask","path":"sprites/sprBlockMask/sprBlockMask.yy",},},
     {"id":{"name":"sprBreakableBlock","path":"sprites/sprBreakableBlock/sprBreakableBlock.yy",},},
