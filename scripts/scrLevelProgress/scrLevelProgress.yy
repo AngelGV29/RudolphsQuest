@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scrLevelProgress",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scrLevelProgress",
+  "parent":{"name":"Scripts","path":"folders/Scripts.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

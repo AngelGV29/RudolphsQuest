@@ -37,7 +37,7 @@ FireFrames = 210;
 FireTimer = FireFrames;
 
 FireSpeed = 2.5;
-MouthOffsetY = -20;
+MouthOffsetY = -15;
 
 //Duración de las fases, en pasos
 FirePrepareFrames = 90;
