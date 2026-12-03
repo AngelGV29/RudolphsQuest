@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.7280272,
+  "duration":0.25834468,
   "exportDir":"",
   "name":"sndHeadBump",
   "parent":{
