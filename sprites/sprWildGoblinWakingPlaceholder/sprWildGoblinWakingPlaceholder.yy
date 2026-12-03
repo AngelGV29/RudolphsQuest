@@ -24,7 +24,7 @@
   ],
   "name":"sprWildGoblinWakingPlaceholder",
   "nineSlice":null,
-  "origin":7,
+  "origin":9,
   "parent":{
     "name":"Duende salvaje",
     "path":"folders/Entidades/Vivos/Duende salvaje.yy",
@@ -80,7 +80,7 @@
     "visibleRange":null,
     "volume":1.0,
     "xorigin":8,
-    "yorigin":20,
+    "yorigin":19,
   },
   "swatchColours":null,
   "swfPrecision":0.5,
