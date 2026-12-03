@@ -21,31 +21,20 @@ draw_set_valign(fa_top);
 //Recursos acumulados a la izquierda
 draw_set_halign(fa_left);
 
-draw_text(Margin, StartY, "TOTAL");
+//Dejar espacio al escudo cuando se muestre
+var LeftY = StartY;
+var HudPlayer = instance_find(objPlayer, 0);
 
-draw_text(
-    Margin,
-    StartY + LineHeight,
-    "Score: " + string(Score)
-);
+if (instance_exists(HudPlayer) && HudPlayer.Shield > 0)
+{
+    LeftY += LineHeight;
+}
 
-draw_text(
-    Margin,
-    StartY + LineHeight * 2,
-    "Coins: " + string(Coins)
-);
-
-draw_text(
-    Margin,
-    StartY + LineHeight * 3,
-    "Diamonds: " + string(Diamonds)
-);
-
-draw_text(
-    Margin,
-    StartY + LineHeight * 4,
-    "Lives: " + string(Lives)
-);
+draw_text(Margin, LeftY, "TOTAL");
+draw_text(Margin, LeftY + LineHeight, "Score: " + string(Score));
+draw_text(Margin, LeftY + LineHeight * 2, "Coins: " + string(Coins));
+draw_text(Margin, LeftY + LineHeight * 3, "Diamonds: " + string(Diamonds));
+draw_text(Margin, LeftY + LineHeight * 4, "Lives: " + string(Lives));
 
 //Estadísticas del intento a la derecha
 draw_set_halign(fa_right);

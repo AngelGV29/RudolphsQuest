@@ -36,8 +36,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sprDiamondPlaceholder",
-    "path":"sprites/sprDiamondPlaceholder/sprDiamondPlaceholder.yy",
+    "name":"sprEmerald",
+    "path":"sprites/sprEmerald/sprEmerald.yy",
   },
   "spriteMaskId":null,
   "visible":true,

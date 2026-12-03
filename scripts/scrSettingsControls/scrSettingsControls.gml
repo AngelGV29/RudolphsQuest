@@ -3,12 +3,12 @@ enum GAME_ACTION { LEFT, RIGHT, RUN, JUMP, HAMMER, PICKUP, THROW_UP, PAUSE }
 
 function SettingsKeyDefaults()
 {
-    return [ord("A"), ord("D"), vk_shift, vk_space, -mb_left, -mb_right, ord("W"), ord("T")];
+    return [ord("A"), ord("D"), vk_shift, vk_space, -mb_left, -mb_right, ord("W"), vk_tab];
 }
 
 function SettingsPadDefaults()
 {
-    return [gp_shoulderr, gp_face1, gp_face3, gp_face2, gp_face4, gp_start];
+    return [gp_face4, gp_face2, gp_shoulderrb, gp_shoulderlb, gp_face3, gp_start];
 }
 
 function SettingsKeys()

@@ -48,6 +48,9 @@ JumpCutMultiplier = 0.4;
 //Vida
 MaxHp = 4;
 Hp = MaxHp;
+//Escudo temporal del nivel: no se recupera y solo duran un nivel
+Shield = 0;
+MaxShield = 4;
 
 //Duración del daño
 HurtFrames = 18;
@@ -69,6 +72,7 @@ DeathResolved = false;
 //Control del sonido previo al reinicio
 GameOverStarted = false;
 PreviousJumpHeld = false;
+BounceActive = false;
 GameOverSound = -1;
 //Animación completa de muerte
 DeathSprite = sprPlayerDeadComplete;
@@ -119,7 +123,7 @@ CarryOffsetY = -8;
 //Lanzamiento del enemigo
 ThrowSpeed = 3; //Velocidad base horizontal del lanzamiento
 ThrowMoveFactor = 1; //Proporción de movimiento horizontal transferida
-ThrowArcSpeed = 6.5; //Impulso vertical del lanzamiento parabólico
+ThrowArcSpeed = 5.5; //Impulso vertical del lanzamiento parabólico
 
 //Recuperación después de lanzar un enemigo
 ThrowRecoveryFrames = 15;
@@ -180,6 +184,7 @@ EvaluateHealth = function()
     }
 
     Hp = 0;
+    Shield = 0
 
     ActionState = PLAYER_ACTION_STATE.DEAD;
 
@@ -261,8 +266,19 @@ TakeDamage = function(DamageAmount, SourceX)
 
     ThrowRecoveryTimer = 0;
 
+    //El escudo absorbe primero; el sobrante daña el HP
+    var RemainingDamage = DamageAmount;
+
+    if (Shield > 0)
+    {
+        var Absorbed = min(Shield, RemainingDamage);
+
+        Shield -= Absorbed;
+        RemainingDamage -= Absorbed;
+    }
+
     Hp = max(
-        Hp - DamageAmount,
+        Hp - RemainingDamage,
         0
     );
 
@@ -328,6 +344,22 @@ RecoverHp = function(Amount)
     );
 
     return Hp - PreviousHp;
+};
+
+//Conceder escudo hasta el máximo y devolver lo realmente ganado
+AddShield = function(Amount)
+{
+    if (ActionState == PLAYER_ACTION_STATE.DEAD)
+    {
+        return 0;
+    }
+
+    var Gain = max(0, floor(Amount));
+    var PreviousShield = Shield;
+
+    Shield = min(Shield + Gain, MaxShield);
+
+    return Shield - PreviousShield;
 };
 
 //Inicia un nuevo martillazo

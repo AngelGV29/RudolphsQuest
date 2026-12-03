@@ -326,7 +326,7 @@ if (
 //6. Iniciar salto
 
 //Iniciar salto
-if (JumpBufferTimer > 0 && CoyoteTimer > 0)
+if (JumpBufferTimer > 0 && CoyoteTimer > 0 && !BounceActive)
 {
     audio_play_sound(sndJumpPlayer, 1, false);
     if (OnGround)
@@ -364,7 +364,7 @@ if (JumpBufferTimer > 0 && CoyoteTimer > 0)
 
 //7. Interrumpir salto al soltar Z
 
-if (JumpReleased && VSpeed < 0)
+if (JumpReleased && VSpeed < 0 && !BounceActive)
 {
     VSpeed *= JumpCutMultiplier;
 }
@@ -551,6 +551,7 @@ if (MoveY != 0)
 //13. Actualizar contacto con el suelo
 
 OnGround = CheckGround();
+if (VSpeed >= 0) BounceActive = false;
 //Recoger ítems después de resolver el movimiento
 CollectPickups(id, false);
 

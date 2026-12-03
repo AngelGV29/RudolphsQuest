@@ -218,7 +218,7 @@
   "name":"rmTest03",
   "parent":{
     "name":"TestItems",
-    "path":"folders/Escenas/Rooms/TestItems.yy",
+    "path":"folders/Escenas/Rooms/Pruebas/TestItems.yy",
   },
   "parentRoom":null,
   "physicsSettings":{

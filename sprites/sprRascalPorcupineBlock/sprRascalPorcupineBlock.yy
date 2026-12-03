@@ -26,7 +26,7 @@
   ],
   "name":"sprRascalPorcupineBlock",
   "nineSlice":null,
-  "origin":7,
+  "origin":9,
   "parent":{
     "name":"Puercoespin malandrin",
     "path":"folders/Entidades/Vivos/Puercoespin malandrin.yy",
@@ -88,7 +88,7 @@
     "visibleRange":null,
     "volume":1.0,
     "xorigin":9,
-    "yorigin":16,
+    "yorigin":14,
   },
   "swatchColours":null,
   "swfPrecision":0.5,
