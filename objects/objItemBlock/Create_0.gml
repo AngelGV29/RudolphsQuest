@@ -1,4 +1,4 @@
-/// @description Inicializa un bloque con contenido configurable
+ /// @description Inicializa un bloque con contenido configurable
 
 event_inherited();
 
