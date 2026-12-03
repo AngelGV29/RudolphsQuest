@@ -1,4 +1,6 @@
 /// @description Lee entradas de pausa sin pasarlas al nivel congelado
+if (State == PAUSE_STATE.RUNNING) CursorHide();
+else CursorMenuUpdate();
 var Toggle = GameActionActive(GAME_ACTION.PAUSE, true);
 if (State == PAUSE_STATE.RUNNING)
 {

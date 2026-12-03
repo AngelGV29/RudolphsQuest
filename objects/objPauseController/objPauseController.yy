@@ -11,7 +11,10 @@
   "managed":true,
   "name":"objPauseController",
   "overriddenProperties":[],
-  "parent":{"name":"Controladores","path":"folders/Entidades/No vivos/Controladores.yy",},
+  "parent":{
+    "name":"Controladores",
+    "path":"folders/Entidades/No vivos/Controladores.yy",
+  },
   "parentObjectId":null,
   "persistent":false,
   "physicsAngularDamping":0.1,

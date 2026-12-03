@@ -172,10 +172,10 @@ if (Panel != MENU_PANEL.BASE)
             }
             else
             {
-                var Offset = 0;
-                if (SettingsTab == 2) Offset = 2;
-                for (var Index = Offset; Index < 8; Index++)
-                    draw_text(155, 141 + (Index - Offset) * 20, SettingsNames[Index]);
+                var RowNames = SettingsNames;
+                if (SettingsTab == 2) RowNames = SettingsPadNames;
+                for (var Index = 0; Index < array_length(RowNames); Index++)
+                    draw_text(155, 141 + Index * 20, RowNames[Index]);
             }
             draw_set_halign(fa_center);
             if (CaptureAction >= 0)
@@ -186,7 +186,7 @@ if (Panel != MENU_PANEL.BASE)
             else if (SettingsTab == 2)
             {
                 draw_set_color(#bcc8d8);
-                draw_text(320, 273, "Movimiento: stick izquierdo o cruceta");
+                                draw_text(320, 273, "Movimiento y lanzamiento alto: stick izquierdo o cruceta");
             }
         }
     }

@@ -45,6 +45,7 @@ SettingsSoundsDirty = false;
 SettingsSoundDelay = 0;
 SettingsNames = ["Izquierda", "Derecha", "Correr", "Saltar",
     "Martillazo", "Recoger / lanzar", "Lanzamiento alto", "Pausa"];
+SettingsPadNames = ["Correr", "Saltar", "Martillazo", "Recoger / lanzar", "Pausa"];
 SettingsTabs = ["Video y sonido", "Mouse y teclado", "Mando"];
 CaptureKeys = SettingsKeys();
 CapturePad = SettingsPadButtons();
@@ -110,17 +111,12 @@ SettingsButtons = function()
     {
         var PadTab = SettingsTab == 2;
         var Bindings = global.GameSettings.Keys;
-        var Offset = 0;
-        if (PadTab)
-        {
-            Bindings = global.GameSettings.Pad;
-            Offset = 2;
-        }
+        if (PadTab) Bindings = global.GameSettings.Pad;
         for (var Index = 0; Index < array_length(Bindings); Index++)
         {
             var RowY = 132 + Index * 20;
             var Label = SettingsBindingLabel(Bindings[Index], PadTab);
-            if (CaptureAction == Index + Offset) Label = "Pulsa un control...";
+            if (CaptureAction == Index) Label = "Pulsa un control...";
             array_push(Buttons, MakeButton(Label, 328, RowY, 152, 18));
         }
     }
@@ -206,10 +202,9 @@ ActivateSettings = function()
             ApplySettingsVideo();
         }
     }
-    else
+        else
     {
         CaptureAction = Focus - 5;
-        if (SettingsTab == 2) CaptureAction += 2;
         Notice = "";
     }
 };
@@ -228,6 +223,7 @@ UpdateBindingCapture = function()
     var Code = undefined;
     var Index = CaptureAction;
     var Bindings = global.GameSettings.Keys;
+    var Names = SettingsNames;
     if (SettingsTab == 1)
     {
         for (var Scan = 0; Scan < array_length(CaptureKeys); Scan++)
@@ -240,7 +236,7 @@ UpdateBindingCapture = function()
     else
     {
         Bindings = global.GameSettings.Pad;
-        Index -= 2;
+        Names = SettingsPadNames;
         for (var Pad = 0; Pad < gamepad_get_device_count() && is_undefined(Code); Pad++)
         {
             if (!gamepad_is_connected(Pad)) continue;
@@ -253,18 +249,26 @@ UpdateBindingCapture = function()
         }
     }
     if (is_undefined(Code)) return;
+
+    //Si otra acción ya usa el control, recibe el que tenía esta
+    var SwapName = "";
     var Used = SettingsBindingIndex(Bindings, Code);
     if (Used >= 0 && Used != Index)
     {
-        if (SettingsTab == 2) Used += 2;
-        Notice = "Ya se usa en: " + SettingsNames[Used];
-        return;
+        if (SettingsTab == 1 && Bindings[Index] == vk_escape)
+        {
+            Notice = "Escape solo puede usarse para Pausa.";
+            return;
+        }
+        Bindings[Used] = Bindings[Index];
+        SwapName = Names[Used];
     }
     Bindings[Index] = Code;
     if (SettingsTab == 1) global.GameSettings.Keys = Bindings;
     else global.GameSettings.Pad = Bindings;
     CaptureAction = -1;
     PersistSettings();
+    if (SwapName != "" && Notice == "") Notice = "Intercambiado con: " + SwapName;
 };
 
 ReadSlots = function()
@@ -509,7 +513,14 @@ Activate = function()
             }
             if (Focus <= 4)
             {
+                //Un segundo clic (o A) sobre el slot ya seleccionado equivale a Continuar
+                var AlreadySelected = SlotMode == MENU_SLOTS.MANAGE && SelectedSlot == Focus;
                 SelectedSlot = Focus;
+                if (AlreadySelected)
+                {
+                    if (SlotEntries[Focus - 1].State == SAVE_SLOT_STATE.VALID) LoadSelected();
+                    return;
+                }
                 if (SlotMode == MENU_SLOTS.COPY)
                     Ask("Copiar partida", OverwriteText(SelectedSlot), function()
                     {
@@ -667,3 +678,23 @@ if (!OnMainMenu && variable_global_exists("PendingLevelOutcome") && is_struct(gl
         Focus = 0;
     }
 }
+
+//Orden vertical del panel de ajustes: Regresar, pestañas, filas, Restablecer
+SettingsVerticalFocus = function(Current, Direction, Count)
+{
+    var Tab = SettingsTab + 1;
+
+    if (Direction > 0)
+    {
+        if (Current == 0) return Tab;
+        if (Current >= 1 && Current <= 3) return 5;
+        if (Current == 4) return 4;
+        if (Current < Count - 1) return Current + 1;
+        return 4;
+    }
+
+    if (Current <= 3) return 0;
+    if (Current == 4) return Count - 1;
+    if (Current == 5) return Tab;
+    return Current - 1;
+};

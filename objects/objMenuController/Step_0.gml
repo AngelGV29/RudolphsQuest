@@ -1,4 +1,5 @@
 /// @description Navega solo por los controles habilitados del panel activo
+CursorMenuUpdate();
 if (SettingsResizeSteps > 0)
 {
     SettingsResizeSteps--;
@@ -53,6 +54,10 @@ if (Direction != 0)
             var Volume = global.AudioSettings.Effects;
             if (Focus == 8) Volume = global.AudioSettings.Music;
             ChangeSettingsVolume(Focus, Volume + DX * 5);
+        }
+        else if (Panel == MENU_PANEL.SETTINGS && !SettingsPicker && DY != 0)
+        {
+            Focus = SettingsVerticalFocus(Focus, DY, Count);
         }
         else
         {
