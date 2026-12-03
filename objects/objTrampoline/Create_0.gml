@@ -12,7 +12,7 @@ BounceFrames = 12;
 BounceTimer = 0;
 
 //Sonido del rebote
-BounceSound = -1;
+BounceSound = sndTrampoline;
 BounceSoundGain = 1;
 
 //Conservar la máscara de reposo al cambiar de sprite
