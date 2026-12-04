@@ -64,6 +64,11 @@ InvulnerabilityTimer = 0;
 KnockbackHSpeed = 2;
 KnockbackVSpeed = 1.5;
 
+//Vibración del mando al recibir daño (motor grave, motor agudo, milisegundos)
+DamageRumbleLeft = 0.35;
+DamageRumbleRight = 0.2;
+DamageRumbleMs = 200;
+
 //Muerte
 DeathFrames = 45;
 DeathTimer = 0;
@@ -90,6 +95,8 @@ HammerRecoveryFrames = 12;
 HammerTimer = 0;
 HammerAttackId = 0;
 HammerActive = false;
+//Sonido adicional cuando el martillazo acierta a un enemigo
+HammerHitSoundPlayed = false;
 
 //Dimensiones de la hitbox
 HammerRange = 24; //Longitud
@@ -149,6 +156,8 @@ image_speed = 1;
 //Estados lógicos y visual del jugador
 ActionState = PLAYER_ACTION_STATE.NORMAL;
 AnimationState = PLAYER_ANIMATION_STATE.IDLE;
+//Indica que terminó una animación que se reproduce una sola vez
+JumpAnimFinished = false;
 
 //Soltar al enemigo sin lanzarlo
 DropCarriedEnemy = function()
@@ -310,6 +319,16 @@ TakeDamage = function(DamageAmount, SourceX)
     CoyoteTimer = 0;
     JumpBufferTimer = 0;
 
+    //Pulso de cámara y vibración suave del mando
+    var CameraPulse = instance_find(objCameraController, 0);
+
+    if (instance_exists(CameraPulse))
+    {
+        CameraPulse.StartPulse();
+    }
+    
+    RumbleStart(DamageRumbleLeft, DamageRumbleRight, DamageRumbleMs);
+    
     if (Hp <= 0)
     {
         DeathFacing = -KnockbackDirection;
@@ -384,6 +403,7 @@ StartHammerAttack = function()
 
     HammerTimer = 0;
     HammerActive = false;
+    HammerHitSoundPlayed = false;
     HammerUpperFrame = 0;
 
     HammerAttackId += 1;
@@ -435,10 +455,17 @@ PerformHammerHit = function()
 
         if (instance_exists(Enemy))
         {
-            Enemy.ReceiveHammerHit(
+            var Accepted = Enemy.ReceiveHammerHit(
                 HammerAttackId,
                 id
             );
+
+            //Un solo sonido por martillazo, aunque alcance a varios enemigos
+            if (Accepted && Enemy.EnemyState == ENEMY_STATE.FLATTENED && !HammerHitSoundPlayed)
+            {
+                HammerHitSoundPlayed = true;
+                audio_play_sound(sndEnemyHitted, 1, false);
+            }
         }
     }
     

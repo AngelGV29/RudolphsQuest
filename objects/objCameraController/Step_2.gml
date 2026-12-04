@@ -1,4 +1,4 @@
-/// @description Sigue al jugador y limita la cámara a la habitación
+/// @description Sigue al jugador, aplica el zoom y limita la cámara a la habitación
 
 //Buscar nuevamente al jugador si fuera necesario
 if (!instance_exists(Target))
@@ -22,67 +22,82 @@ if (CameraId == -1)
     exit;
 }
 
-//Calcular posición objetivo
-var TargetX =
-    Target.x
-    - ViewWidth * 0.5;
+//Zoom base: normal, o enfocado cuando Rudolph muere
+var BaseTarget = 1;
+var BaseSpeed = ZoomSpeed;
 
-var TargetY =
-    Target.y
-    + TargetOffsetY
-    - ViewHeight * 0.5;
+if (Target.ActionState == PLAYER_ACTION_STATE.DEAD)
+{
+    BaseTarget = DeathZoom;
+    BaseSpeed = DeathZoomSpeed;
+}
 
-//Calcular límites de la habitación
-var MaxCameraX = max(
-    0,
-    room_width - ViewWidth
+ZoomCurrent = lerp(ZoomCurrent, BaseTarget, BaseSpeed);
+
+if (abs(ZoomCurrent - BaseTarget) < 0.001)
+{
+    ZoomCurrent = BaseTarget;
+}
+
+//Pulso al recibir daño: se acerca y regresa suavemente
+var PulseFactor = 1;
+
+if (PulseTimer > 0)
+{
+    PulseTimer -= 1;
+
+    var Progress = 1 - PulseTimer / PulseFrames;
+    PulseFactor = 1 + PulseAmount * sin(Progress * pi);
+}
+
+//Tamaño actual de la vista, conservando la proporción
+var Zoom = ZoomCurrent * PulseFactor;
+var CurrentWidth = round(ViewWidth / Zoom);
+var CurrentHeight = round(CurrentWidth * ViewHeight / ViewWidth);
+
+camera_set_view_size(CameraId, CurrentWidth, CurrentHeight);
+
+var HalfWidth = CurrentWidth * 0.5;
+var HalfHeight = CurrentHeight * 0.5;
+
+//Centro deseado, limitado a la habitación con el tamaño actual
+var DesiredX = clamp(
+    Target.x,
+    HalfWidth,
+    max(HalfWidth, room_width - HalfWidth)
 );
 
-var MaxCameraY = max(
-    0,
-    room_height - ViewHeight
-);
-
-//Evitar mostrar el exterior
-TargetX = clamp(
-    TargetX,
-    0,
-    MaxCameraX
-);
-
-TargetY = clamp(
-    TargetY,
-    0,
-    MaxCameraY
+var DesiredY = clamp(
+    Target.y + TargetOffsetY,
+    HalfHeight,
+    max(HalfHeight, room_height - HalfHeight)
 );
 
 //Colocar inmediatamente la cámara al iniciar
 if (!Initialized)
 {
-    CameraX = TargetX;
-    CameraY = TargetY;
+    CenterX = DesiredX;
+    CenterY = DesiredY;
     Initialized = true;
 }
 else
 {
-    CameraX = lerp(
-        CameraX,
-        TargetX,
-        FollowSpeed
-    );
-
-    CameraY = lerp(
-        CameraY,
-        TargetY,
-        FollowSpeed
-    );
+    CenterX = lerp(CenterX, DesiredX, FollowSpeed);
+    CenterY = lerp(CenterY, DesiredY, FollowSpeed);
 }
 
-//Aplicar una posición entera
+//Esquina superior izquierda de la vista, sin salir de la habitación
+var ViewX = clamp(CenterX - HalfWidth, 0, max(0, room_width - CurrentWidth));
+var ViewY = clamp(CenterY - HalfHeight, 0, max(0, room_height - CurrentHeight));
+
+//Conservar estas variables por compatibilidad
+CameraX = ViewX;
+CameraY = ViewY;
+
 camera_set_view_pos(
     CameraId,
-    round(CameraX),
-    round(CameraY)
+    round(ViewX),
+    round(ViewY)
 );
 
 //Evaluar el límite inferior después de mover la cámara

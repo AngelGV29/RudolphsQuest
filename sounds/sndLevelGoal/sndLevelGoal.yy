@@ -1,6 +1,6 @@
 {
   "$GMSound":"v2",
-  "%Name":"sndWinGame",
+  "%Name":"sndLevelGoal",
   "audioGroupId":{
     "name":"audiogroup_default",
     "path":"audiogroups/audiogroup_default",
@@ -12,7 +12,7 @@
   "conversionMode":0,
   "duration":1.0347166,
   "exportDir":"",
-  "name":"sndWinGame",
+  "name":"sndLevelGoal",
   "parent":{
     "name":"Juego ganado",
     "path":"folders/Audio/Juego ganado.yy",
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"sndWinGame.mp3",
+  "soundFile":"sndLevelGoal.mp3",
   "volume":1.0,
 }

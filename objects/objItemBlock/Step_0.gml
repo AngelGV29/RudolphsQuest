@@ -1,5 +1,13 @@
 /// @description Actualiza la activación del bloque
 
+//Mantener sincronizada la animación de reposo entre todos los bloques
+if (BlockState == BLOCK_STATE.READY)
+{
+    image_speed = 0;
+    image_index = GetIdleFrame();
+    exit;
+}
+
 if (BlockState != BLOCK_STATE.ACTIVE)
 {
     exit;

@@ -45,6 +45,7 @@ SettingsSoundsDirty = false;
 SettingsSoundDelay = 0;
 SettingsNames = ["Izquierda", "Derecha", "Correr", "Saltar",
     "Martillazo", "Recoger / lanzar", "Lanzamiento alto", "Pausa"];
+SettingsPadNames = ["Correr", "Saltar", "Martillazo", "Recoger / lanzar", "Pausa"];
 SettingsTabs = ["Video y sonido", "Mouse y teclado", "Mando"];
 CaptureKeys = SettingsKeys();
 CapturePad = SettingsPadButtons();
@@ -110,17 +111,12 @@ SettingsButtons = function()
     {
         var PadTab = SettingsTab == 2;
         var Bindings = global.GameSettings.Keys;
-        var Offset = 0;
-        if (PadTab)
-        {
-            Bindings = global.GameSettings.Pad;
-            Offset = 2;
-        }
+        if (PadTab) Bindings = global.GameSettings.Pad;
         for (var Index = 0; Index < array_length(Bindings); Index++)
         {
             var RowY = 132 + Index * 20;
             var Label = SettingsBindingLabel(Bindings[Index], PadTab);
-            if (CaptureAction == Index + Offset) Label = "Pulsa un control...";
+            if (CaptureAction == Index) Label = "Pulsa un control...";
             array_push(Buttons, MakeButton(Label, 328, RowY, 152, 18));
         }
     }
@@ -206,10 +202,9 @@ ActivateSettings = function()
             ApplySettingsVideo();
         }
     }
-    else
+        else
     {
         CaptureAction = Focus - 5;
-        if (SettingsTab == 2) CaptureAction += 2;
         Notice = "";
     }
 };
@@ -228,6 +223,7 @@ UpdateBindingCapture = function()
     var Code = undefined;
     var Index = CaptureAction;
     var Bindings = global.GameSettings.Keys;
+    var Names = SettingsNames;
     if (SettingsTab == 1)
     {
         for (var Scan = 0; Scan < array_length(CaptureKeys); Scan++)
@@ -240,7 +236,7 @@ UpdateBindingCapture = function()
     else
     {
         Bindings = global.GameSettings.Pad;
-        Index -= 2;
+        Names = SettingsPadNames;
         for (var Pad = 0; Pad < gamepad_get_device_count() && is_undefined(Code); Pad++)
         {
             if (!gamepad_is_connected(Pad)) continue;
@@ -253,18 +249,26 @@ UpdateBindingCapture = function()
         }
     }
     if (is_undefined(Code)) return;
+
+    //Si otra acción ya usa el control, recibe el que tenía esta
+    var SwapName = "";
     var Used = SettingsBindingIndex(Bindings, Code);
     if (Used >= 0 && Used != Index)
     {
-        if (SettingsTab == 2) Used += 2;
-        Notice = "Ya se usa en: " + SettingsNames[Used];
-        return;
+        if (SettingsTab == 1 && Bindings[Index] == vk_escape)
+        {
+            Notice = "Escape solo puede usarse para Pausa.";
+            return;
+        }
+        Bindings[Used] = Bindings[Index];
+        SwapName = Names[Used];
     }
     Bindings[Index] = Code;
     if (SettingsTab == 1) global.GameSettings.Keys = Bindings;
     else global.GameSettings.Pad = Bindings;
     CaptureAction = -1;
     PersistSettings();
+    if (SwapName != "" && Notice == "") Notice = "Intercambiado con: " + SwapName;
 };
 
 ReadSlots = function()
@@ -393,6 +397,78 @@ Ask = function(Title, Body, Action)
     Focus = 1;
 };
 
+//Siguiente botón habilitado dentro de un rango, dando la vuelta
+BumperTarget = function(Buttons, Current, Direction, First, Last)
+{
+    var Total = Last - First + 1;
+    var Offset = Current - First;
+
+    for (var Tries = 1; Tries <= Total; Tries++)
+    {
+        var Index = First + (((Offset + Direction * Tries) mod Total) + Total) mod Total;
+        if (Buttons[Index].Enabled) return Index;
+    }
+
+    return Current;
+};
+
+//Navegación con LB (-1) y RB (+1); devuelve true si movió el selector
+BumperNavigate = function(Direction)
+{
+    var Buttons = GetButtons();
+    var Target = Focus;
+
+    switch (Panel)
+    {
+        case MENU_PANEL.SETTINGS:
+            if (SettingsPicker) return false;
+            SettingsTab = (SettingsTab + Direction + 3) mod 3;
+            Focus = SettingsTab + 1;
+            return true;
+
+        case MENU_PANEL.CONFIRM:
+            Focus = (Focus + Direction + 2) mod 2;
+            return true;
+
+        case MENU_PANEL.SLOTS:
+            if (SlotMode == MENU_SLOTS.MANAGE && Focus >= 5)
+            {
+                Target = BumperTarget(Buttons, Focus, Direction, 5, 8);
+            }
+            else if (Focus >= 1 && Focus <= 4)
+            {
+                Target = BumperTarget(Buttons, Focus, Direction, 1, 4);
+            }
+            else
+            {
+                //Desde Regresar, entrar a la fila de slots
+                Target = SelectedSlot;
+                if (Target < 1 || !Buttons[Target].Enabled)
+                    Target = BumperTarget(Buttons, 0, 1, 1, 4);
+            }
+            Focus = Target;
+            return true;
+
+        case MENU_PANEL.BASE:
+            if (OnMainMenu) return false;
+            if (Focus >= 3)
+            {
+                Target = BumperTarget(Buttons, Focus, Direction, 3, 5);
+            }
+            else
+            {
+                Target = 3 + SelectedLevel;
+                if (!Buttons[Target].Enabled)
+                    Target = BumperTarget(Buttons, 2, 1, 3, 5);
+                if (Target < 3) return false;
+            }
+            Focus = Target;
+            return true;
+    }
+
+    return false;
+};
+
 UseSlot = function(Slot, Data)
 {
     global.ActiveSaveSlot = Slot;
@@ -509,7 +585,23 @@ Activate = function()
             }
             if (Focus <= 4)
             {
+                //Un segundo clic (o A) sobre el slot ya seleccionado equivale a Continuar
+                var AlreadySelected = SlotMode == MENU_SLOTS.MANAGE && SelectedSlot == Focus;
                 SelectedSlot = Focus;
+                if (AlreadySelected)
+                {
+                    if (SlotEntries[Focus - 1].State == SAVE_SLOT_STATE.VALID) LoadSelected();
+                    return;
+                }
+
+                //Al elegir un slot, el selector pasa a sus acciones
+                if (SlotMode == MENU_SLOTS.MANAGE)
+                {
+                    Focus = 5;
+                    if (SlotEntries[SelectedSlot - 1].State == SAVE_SLOT_STATE.VALID) Focus = 6;
+                    return;
+                }
+
                 if (SlotMode == MENU_SLOTS.COPY)
                     Ask("Copiar partida", OverwriteText(SelectedSlot), function()
                     {
@@ -518,6 +610,7 @@ Activate = function()
                         {
                             SelectedSlot = CopySource;
                             ClosePanel();
+                            Focus = SelectedSlot;
                             ReadSlots();
                             Notice = "Partida copiada.";
                         }
@@ -667,3 +760,23 @@ if (!OnMainMenu && variable_global_exists("PendingLevelOutcome") && is_struct(gl
         Focus = 0;
     }
 }
+
+//Orden vertical del panel de ajustes: Regresar, pestañas, filas, Restablecer
+SettingsVerticalFocus = function(Current, Direction, Count)
+{
+    var Tab = SettingsTab + 1;
+
+    if (Direction > 0)
+    {
+        if (Current == 0) return Tab;
+        if (Current >= 1 && Current <= 3) return 5;
+        if (Current == 4) return 4;
+        if (Current < Count - 1) return Current + 1;
+        return 4;
+    }
+
+    if (Current <= 3) return 0;
+    if (Current == 4) return Count - 1;
+    if (Current == 5) return Tab;
+    return Current - 1;
+};

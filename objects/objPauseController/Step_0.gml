@@ -1,4 +1,6 @@
 /// @description Lee entradas de pausa sin pasarlas al nivel congelado
+if (State == PAUSE_STATE.RUNNING) CursorHide();
+else CursorMenuUpdate();
 var Toggle = GameActionActive(GAME_ACTION.PAUSE, true);
 if (State == PAUSE_STATE.RUNNING)
 {
@@ -19,6 +21,7 @@ var NavLeft = keyboard_check(vk_left);
 var NavRight = keyboard_check(vk_right);
 var Accept = keyboard_check_pressed(vk_enter);
 var Back = keyboard_check_pressed(vk_escape);
+var Bumper = 0;
 for (var Pad = 0; Pad < gamepad_get_device_count(); Pad++)
 {
     if (!gamepad_is_connected(Pad)) continue;
@@ -30,6 +33,13 @@ for (var Pad = 0; Pad < gamepad_get_device_count(); Pad++)
     NavRight = NavRight || XAxis > 0.5 || gamepad_button_check(Pad, gp_padr);
     Accept = Accept || gamepad_button_check_pressed(Pad, gp_face1);
     Back = Back || gamepad_button_check_pressed(Pad, gp_face2);
+    if (gamepad_button_check_pressed(Pad, gp_shoulderl)) Bumper -= 1;
+    if (gamepad_button_check_pressed(Pad, gp_shoulderr)) Bumper += 1;
+}
+if (State == PAUSE_STATE.CONFIRM && Bumper != 0)
+{
+    ConfirmFocus = (ConfirmFocus + sign(Bumper) + 2) mod 2;
+    exit;
 }
 
 if (Toggle || Back)

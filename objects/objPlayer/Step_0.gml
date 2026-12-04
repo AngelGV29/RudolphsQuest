@@ -583,13 +583,37 @@ var IsSkidding =
 
 if (!OnGround)
 {
-    if (VSpeed < 0)
+    var Ascending = VSpeed < 0;
+
+    switch (AnimationState)
     {
-        NewAnimationState = PLAYER_ANIMATION_STATE.JUMP;
-    }
-    else
-    {
-        NewAnimationState = PLAYER_ANIMATION_STATE.FALL;
+        case PLAYER_ANIMATION_STATE.JUMP_START:
+            if (!Ascending) NewAnimationState = PLAYER_ANIMATION_STATE.JUMP_APEX;
+            else if (JumpAnimFinished) NewAnimationState = PLAYER_ANIMATION_STATE.JUMP_RISE;
+            else NewAnimationState = PLAYER_ANIMATION_STATE.JUMP_START;
+            break;
+
+        case PLAYER_ANIMATION_STATE.JUMP_RISE:
+            if (Ascending) NewAnimationState = PLAYER_ANIMATION_STATE.JUMP_RISE;
+            else NewAnimationState = PLAYER_ANIMATION_STATE.JUMP_APEX;
+            break;
+
+        case PLAYER_ANIMATION_STATE.JUMP_APEX:
+            if (Ascending) NewAnimationState = PLAYER_ANIMATION_STATE.JUMP_RISE;
+            else if (JumpAnimFinished) NewAnimationState = PLAYER_ANIMATION_STATE.FALL;
+            else NewAnimationState = PLAYER_ANIMATION_STATE.JUMP_APEX;
+            break;
+
+        case PLAYER_ANIMATION_STATE.FALL:
+            if (Ascending) NewAnimationState = PLAYER_ANIMATION_STATE.JUMP_RISE;
+            else NewAnimationState = PLAYER_ANIMATION_STATE.FALL;
+            break;
+
+        default:
+            //Venía de una animación de suelo: despegar o caer desde un borde
+            if (Ascending) NewAnimationState = PLAYER_ANIMATION_STATE.JUMP_START;
+            else NewAnimationState = PLAYER_ANIMATION_STATE.FALL;
+            break;
     }
 }
 else if (WallBlocked || !IsMoving)
@@ -616,6 +640,7 @@ else
 if (AnimationState != NewAnimationState)
 {
     AnimationState = NewAnimationState;
+    JumpAnimFinished = false;
 
     switch (AnimationState)
     {
@@ -634,9 +659,19 @@ if (AnimationState != NewAnimationState)
             MoveUpperSprite = sprPlayerRunUpper;
             break;
 
-        case PLAYER_ANIMATION_STATE.JUMP:
-            sprite_index = sprPlayerJumpLower;
-            MoveUpperSprite = sprPlayerJumpUpper;
+        case PLAYER_ANIMATION_STATE.JUMP_START:
+            sprite_index = sprPlayerJumpStartLower;
+            MoveUpperSprite = sprPlayerJumpStartUpper;
+            break;
+
+        case PLAYER_ANIMATION_STATE.JUMP_RISE:
+            sprite_index = sprPlayerJumpRiseLower;
+            MoveUpperSprite = sprPlayerJumpRiseUpper;
+            break;
+
+        case PLAYER_ANIMATION_STATE.JUMP_APEX:
+            sprite_index = sprPlayerJumpApexLower;
+            MoveUpperSprite = sprPlayerJumpApexUpper;
             break;
 
         case PLAYER_ANIMATION_STATE.FALL:

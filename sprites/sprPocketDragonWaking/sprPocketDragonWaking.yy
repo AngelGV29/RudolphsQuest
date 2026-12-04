@@ -24,7 +24,7 @@
   ],
   "name":"sprPocketDragonWaking",
   "nineSlice":null,
-  "origin":7,
+  "origin":9,
   "parent":{
     "name":"Dragon de bolsillo",
     "path":"folders/Entidades/Vivos/Dragon de bolsillo.yy",
@@ -80,7 +80,7 @@
     "visibleRange":null,
     "volume":1.0,
     "xorigin":12,
-    "yorigin":32,
+    "yorigin":31,
   },
   "swatchColours":null,
   "swfPrecision":0.5,
