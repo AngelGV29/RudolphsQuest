@@ -142,6 +142,7 @@
     {"id":{"name":"objWildGoblinSpawner","path":"objects/objWildGoblinSpawner/objWildGoblinSpawner.yy",},},
     {"id":{"name":"rmLevelSelect","path":"rooms/rmLevelSelect/rmLevelSelect.yy",},},
     {"id":{"name":"rmMainMenu","path":"rooms/rmMainMenu/rmMainMenu.yy",},},
+    {"id":{"name":"rmNivel1","path":"rooms/rmNivel1/rmNivel1.yy",},},
     {"id":{"name":"rmTest01","path":"rooms/rmTest01/rmTest01.yy",},},
     {"id":{"name":"rmTest02","path":"rooms/rmTest02/rmTest02.yy",},},
     {"id":{"name":"rmTest03","path":"rooms/rmTest03/rmTest03.yy",},},
@@ -269,6 +270,7 @@
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
     {"roomId":{"name":"rmMainMenu","path":"rooms/rmMainMenu/rmMainMenu.yy",},},
+    {"roomId":{"name":"rmNivel1","path":"rooms/rmNivel1/rmNivel1.yy",},},
     {"roomId":{"name":"rmTest07","path":"rooms/rmTest07/rmTest07.yy",},},
     {"roomId":{"name":"rmLevelSelect","path":"rooms/rmLevelSelect/rmLevelSelect.yy",},},
     {"roomId":{"name":"rmTest05","path":"rooms/rmTest05/rmTest05.yy",},},
