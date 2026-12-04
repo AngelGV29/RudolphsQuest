@@ -64,6 +64,11 @@ InvulnerabilityTimer = 0;
 KnockbackHSpeed = 2;
 KnockbackVSpeed = 1.5;
 
+//Vibración del mando al recibir daño (motor grave, motor agudo, milisegundos)
+DamageRumbleLeft = 0.35;
+DamageRumbleRight = 0.2;
+DamageRumbleMs = 200;
+
 //Muerte
 DeathFrames = 45;
 DeathTimer = 0;
@@ -151,6 +156,8 @@ image_speed = 1;
 //Estados lógicos y visual del jugador
 ActionState = PLAYER_ACTION_STATE.NORMAL;
 AnimationState = PLAYER_ANIMATION_STATE.IDLE;
+//Indica que terminó una animación que se reproduce una sola vez
+JumpAnimFinished = false;
 
 //Soltar al enemigo sin lanzarlo
 DropCarriedEnemy = function()
@@ -319,8 +326,8 @@ TakeDamage = function(DamageAmount, SourceX)
     {
         CameraPulse.StartPulse();
     }
-
-    RumbleStart(0.6, 0.3, 220);
+    
+    RumbleStart(DamageRumbleLeft, DamageRumbleRight, DamageRumbleMs);
     
     if (Hp <= 0)
     {

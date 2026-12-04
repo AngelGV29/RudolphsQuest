@@ -11,12 +11,16 @@ if (
     DeathAnimationFinished = true;
 }
 
-//Mantener la pose final del salto si el ascenso dura más que la animación
+//El despegue y la cima se reproducen una sola vez
 if (
     ActionState != PLAYER_ACTION_STATE.DEAD
-    && AnimationState == PLAYER_ANIMATION_STATE.JUMP
+    && (
+        AnimationState == PLAYER_ANIMATION_STATE.JUMP_START
+        || AnimationState == PLAYER_ANIMATION_STATE.JUMP_APEX
+    )
 )
 {
+    JumpAnimFinished = true;
     image_index = image_number - 1;
     image_speed = 0;
 }

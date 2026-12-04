@@ -15,7 +15,9 @@ function scrStates(){
         IDLE,
         WALK,
         RUN,
-        JUMP,
+        JUMP_START,
+        JUMP_RISE,
+        JUMP_APEX,
         FALL,
         SKID,
         HAMMER
