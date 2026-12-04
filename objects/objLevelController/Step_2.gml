@@ -17,6 +17,9 @@ if (
     exit;
 }
 
+//Evaluar la muerte por vacío
+CheckVoid();
+
 if (LevelCompleted) exit;
 AttemptSteps++;
 if (!TimerEnabled || !TimerRunning) exit;

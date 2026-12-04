@@ -27,6 +27,12 @@ if (!variable_instance_exists(id, "VoidMargin"))
     VoidMargin = 40;
 }
 
+//Coordenada Y a partir de la cual se muere (-1 = borde inferior de la habitación)
+if (!variable_instance_exists(id, "VoidY"))
+{
+    VoidY = -1;
+}
+
 //Temporizador en segundos enteros
 TimeSeconds = max(
     0,
@@ -44,14 +50,10 @@ TimeBonusPerSecond = 25;
 TimeBonusSeconds = 0;
 TimeBonusPoints = 0;
 
-//Comprobar únicamente el límite inferior de la cámara
-CheckVoid = function(Camera)
+//Comprobar el límite de vacío del nivel
+CheckVoid = function()
 {
-    if (
-        !VoidDeathEnabled
-        || LevelCompleted
-        || Camera == -1
-    )
+    if (!VoidDeathEnabled || LevelCompleted)
     {
         return;
     }
@@ -69,15 +71,16 @@ CheckVoid = function(Camera)
         return;
     }
 
-    var CameraBottom =
-        camera_get_view_y(Camera)
-        + camera_get_view_height(Camera);
+    //Coordenada propia del nivel o borde inferior de la habitación
+    var VoidLimit = room_height;
 
-    //Debe quedar completamente por debajo del límite
-    if (
-        Player.bbox_top
-        > CameraBottom + max(0, VoidMargin)
-    )
+    if (VoidY >= 0)
+    {
+        VoidLimit = VoidY;
+    }
+
+    //Debe quedar completamente por debajo del límite más el margen
+    if (Player.bbox_top > VoidLimit + max(0, VoidMargin))
     {
         Player.DepleteHp();
 

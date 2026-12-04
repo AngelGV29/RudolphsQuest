@@ -66,9 +66,50 @@ var HalfHeight = CurrentHeight * 0.5;
 CenterX = clamp(CenterX, HalfWidth, max(HalfWidth, room_width - HalfWidth));
 CenterY = clamp(CenterY, HalfHeight, max(HalfHeight, room_height - HalfHeight));
 
-//Vertical: sin cambios por ahora
-var DesiredY = clamp(
-    Target.y + TargetOffsetY,
+//Vertical: la cámara se coloca según la zona de control que Rudolph tiene debajo
+var FeetY = Target.bbox_bottom;
+var BodyLeft = Target.bbox_left;
+var BodyRight = Target.bbox_right;
+
+var BestZone = noone;
+var BestGap = 100000000;
+
+with (objCameraZone)
+{
+    var SameColumn = bbox_right > BodyLeft && bbox_left < BodyRight;
+    var Gap = bbox_top - FeetY;
+
+    //Solo cuentan las zonas completamente por debajo de los pies
+    if (SameColumn && Gap >= 0 && Gap < BestGap)
+    {
+        BestGap = Gap;
+        BestZone = id;
+    }
+}
+
+//Por defecto, el borde inferior de la vista queda en el borde inferior de la room
+var ViewBottomY = room_height;
+
+if (instance_exists(BestZone))
+{
+    ViewBottomY = BestZone.bbox_bottom;
+    LastZoneBottomY = ViewBottomY;
+}
+else if (HoldLastZone && !is_undefined(LastZoneBottomY))
+{
+    ViewBottomY = LastZoneBottomY;
+}
+
+var DesiredY = ViewBottomY - ViewHeight * 0.5;
+
+//Al morir, centrar a Rudolph
+if (PlayerDead)
+{
+    DesiredY = Target.y + TargetOffsetY;
+}
+
+DesiredY = clamp(
+    DesiredY,
     HalfHeight,
     max(HalfHeight, room_height - HalfHeight)
 );
@@ -135,5 +176,5 @@ var Level = instance_find(
 
 if (instance_exists(Level))
 {
-    Level.CheckVoid(CameraId);
+    Level.CheckVoid();
 }
