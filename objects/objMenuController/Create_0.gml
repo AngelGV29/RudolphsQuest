@@ -397,6 +397,78 @@ Ask = function(Title, Body, Action)
     Focus = 1;
 };
 
+//Siguiente botón habilitado dentro de un rango, dando la vuelta
+BumperTarget = function(Buttons, Current, Direction, First, Last)
+{
+    var Total = Last - First + 1;
+    var Offset = Current - First;
+
+    for (var Tries = 1; Tries <= Total; Tries++)
+    {
+        var Index = First + (((Offset + Direction * Tries) mod Total) + Total) mod Total;
+        if (Buttons[Index].Enabled) return Index;
+    }
+
+    return Current;
+};
+
+//Navegación con LB (-1) y RB (+1); devuelve true si movió el selector
+BumperNavigate = function(Direction)
+{
+    var Buttons = GetButtons();
+    var Target = Focus;
+
+    switch (Panel)
+    {
+        case MENU_PANEL.SETTINGS:
+            if (SettingsPicker) return false;
+            SettingsTab = (SettingsTab + Direction + 3) mod 3;
+            Focus = SettingsTab + 1;
+            return true;
+
+        case MENU_PANEL.CONFIRM:
+            Focus = (Focus + Direction + 2) mod 2;
+            return true;
+
+        case MENU_PANEL.SLOTS:
+            if (SlotMode == MENU_SLOTS.MANAGE && Focus >= 5)
+            {
+                Target = BumperTarget(Buttons, Focus, Direction, 5, 8);
+            }
+            else if (Focus >= 1 && Focus <= 4)
+            {
+                Target = BumperTarget(Buttons, Focus, Direction, 1, 4);
+            }
+            else
+            {
+                //Desde Regresar, entrar a la fila de slots
+                Target = SelectedSlot;
+                if (Target < 1 || !Buttons[Target].Enabled)
+                    Target = BumperTarget(Buttons, 0, 1, 1, 4);
+            }
+            Focus = Target;
+            return true;
+
+        case MENU_PANEL.BASE:
+            if (OnMainMenu) return false;
+            if (Focus >= 3)
+            {
+                Target = BumperTarget(Buttons, Focus, Direction, 3, 5);
+            }
+            else
+            {
+                Target = 3 + SelectedLevel;
+                if (!Buttons[Target].Enabled)
+                    Target = BumperTarget(Buttons, 2, 1, 3, 5);
+                if (Target < 3) return false;
+            }
+            Focus = Target;
+            return true;
+    }
+
+    return false;
+};
+
 UseSlot = function(Slot, Data)
 {
     global.ActiveSaveSlot = Slot;
@@ -521,6 +593,15 @@ Activate = function()
                     if (SlotEntries[Focus - 1].State == SAVE_SLOT_STATE.VALID) LoadSelected();
                     return;
                 }
+
+                //Al elegir un slot, el selector pasa a sus acciones
+                if (SlotMode == MENU_SLOTS.MANAGE)
+                {
+                    Focus = 5;
+                    if (SlotEntries[SelectedSlot - 1].State == SAVE_SLOT_STATE.VALID) Focus = 6;
+                    return;
+                }
+
                 if (SlotMode == MENU_SLOTS.COPY)
                     Ask("Copiar partida", OverwriteText(SelectedSlot), function()
                     {
@@ -529,6 +610,7 @@ Activate = function()
                         {
                             SelectedSlot = CopySource;
                             ClosePanel();
+                            Focus = SelectedSlot;
                             ReadSlots();
                             Notice = "Partida copiada.";
                         }

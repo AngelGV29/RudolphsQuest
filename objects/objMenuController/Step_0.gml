@@ -22,6 +22,7 @@ var NavUp = keyboard_check(vk_up);
 var NavDown = keyboard_check(vk_down);
 var Accept = keyboard_check_pressed(vk_enter);
 var Back = keyboard_check_pressed(vk_escape);
+var Bumper = 0;
 
 for (var Pad = 0; Pad < gamepad_get_device_count(); Pad++)
 {
@@ -34,7 +35,10 @@ for (var Pad = 0; Pad < gamepad_get_device_count(); Pad++)
     NavDown = NavDown || AxisY > 0.5 || gamepad_button_check(Pad, gp_padd);
     Accept = Accept || gamepad_button_check_pressed(Pad, gp_face1);
     Back = Back || gamepad_button_check_pressed(Pad, gp_face2);
+    if (gamepad_button_check_pressed(Pad, gp_shoulderl)) Bumper -= 1;
+    if (gamepad_button_check_pressed(Pad, gp_shoulderr)) Bumper += 1;
 }
+if (Bumper != 0 && BumperNavigate(sign(Bumper))) exit;
 
 var Buttons = GetButtons();
 var Count = array_length(Buttons);

@@ -90,6 +90,8 @@ HammerRecoveryFrames = 12;
 HammerTimer = 0;
 HammerAttackId = 0;
 HammerActive = false;
+//Sonido adicional cuando el martillazo acierta a un enemigo
+HammerHitSoundPlayed = false;
 
 //Dimensiones de la hitbox
 HammerRange = 24; //Longitud
@@ -384,6 +386,7 @@ StartHammerAttack = function()
 
     HammerTimer = 0;
     HammerActive = false;
+    HammerHitSoundPlayed = false;
     HammerUpperFrame = 0;
 
     HammerAttackId += 1;
@@ -435,10 +438,17 @@ PerformHammerHit = function()
 
         if (instance_exists(Enemy))
         {
-            Enemy.ReceiveHammerHit(
+            var Accepted = Enemy.ReceiveHammerHit(
                 HammerAttackId,
                 id
             );
+
+            //Un solo sonido por martillazo, aunque alcance a varios enemigos
+            if (Accepted && Enemy.EnemyState == ENEMY_STATE.FLATTENED && !HammerHitSoundPlayed)
+            {
+                HammerHitSoundPlayed = true;
+                audio_play_sound(sndEnemyHitted, 1, false);
+            }
         }
     }
     

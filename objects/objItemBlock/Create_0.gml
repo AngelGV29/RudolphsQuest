@@ -38,6 +38,20 @@ RewardPlayer = noone;
 
 image_speed = 0;
 
+//Fotograma de reposo que corresponde al reloj global
+GetIdleFrame = function()
+{
+    var FrameCount = max(1, sprite_get_number(sprItemBlockIdle));
+    var FrameSpeed = sprite_get_speed(sprItemBlockIdle);
+
+    if (sprite_get_speed_type(sprItemBlockIdle) == spritespeed_framespergameframe)
+    {
+        FrameSpeed *= game_get_speed(gamespeed_fps);
+    }
+
+    return floor(current_time / 1000 * FrameSpeed) mod FrameCount;
+};
+
 //Actualizar el aspecto estable del bloque
 SetRestSprite = function()
 {
@@ -45,15 +59,16 @@ SetRestSprite = function()
     {
         BlockState = BLOCK_STATE.READY;
         sprite_index = sprItemBlockIdle;
+        image_index = GetIdleFrame();
     }
     else
     {
         BlockState = BLOCK_STATE.EMPTY;
         sprite_index = sprItemBlockEmpty;
+        image_index = 0;
     }
 
-    image_index = 0;
-    image_speed = 1;
+    image_speed = 0;
 };
 
 //Entregar una unidad de contenido
