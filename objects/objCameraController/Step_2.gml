@@ -1,4 +1,4 @@
-/// @description Sigue al jugador, aplica el zoom y limita la cámara a la habitación
+/// @description Sigue al jugador con zona muerta horizontal, aplica el zoom y limita la cámara
 
 //Buscar nuevamente al jugador si fuera necesario
 if (!instance_exists(Target))
@@ -22,14 +22,16 @@ if (CameraId == -1)
     exit;
 }
 
+var PlayerDead = Target.ActionState == PLAYER_ACTION_STATE.DEAD;
+
 //Zoom base: normal, o enfocado cuando Rudolph muere
 var BaseTarget = 1;
 var BaseSpeed = ZoomSpeed;
 
-if (Target.ActionState == PLAYER_ACTION_STATE.DEAD)
+if (PlayerDead)
 {
-    BaseTarget = DeathZoom;
-    BaseSpeed = DeathZoomSpeed;
+    BaseTarget = PlayerDeathZoom;
+    BaseSpeed = PlayerDeathZoomSpeed;
 }
 
 ZoomCurrent = lerp(ZoomCurrent, BaseTarget, BaseSpeed);
@@ -60,29 +62,54 @@ camera_set_view_size(CameraId, CurrentWidth, CurrentHeight);
 var HalfWidth = CurrentWidth * 0.5;
 var HalfHeight = CurrentHeight * 0.5;
 
-//Centro deseado, limitado a la habitación con el tamaño actual
-var DesiredX = clamp(
-    Target.x,
-    HalfWidth,
-    max(HalfWidth, room_width - HalfWidth)
-);
+//Mantener el centro guardado dentro de los límites con el tamaño actual
+CenterX = clamp(CenterX, HalfWidth, max(HalfWidth, room_width - HalfWidth));
+CenterY = clamp(CenterY, HalfHeight, max(HalfHeight, room_height - HalfHeight));
 
+//Vertical: sin cambios por ahora
 var DesiredY = clamp(
     Target.y + TargetOffsetY,
     HalfHeight,
     max(HalfHeight, room_height - HalfHeight)
 );
 
-//Colocar inmediatamente la cámara al iniciar
 if (!Initialized)
 {
-    CenterX = DesiredX;
+    //Al iniciar, centrar a Rudolph de inmediato
+    CenterX = clamp(Target.x, HalfWidth, max(HalfWidth, room_width - HalfWidth));
     CenterY = DesiredY;
     Initialized = true;
 }
 else
 {
-    CenterX = lerp(CenterX, DesiredX, FollowSpeed);
+    //Al morir, la zona muerta desaparece y la cámara lo vuelve a centrar
+    var ZoneX = DeadZoneX;
+
+    if (PlayerDead)
+    {
+        ZoneX = 0;
+    }
+
+    //Mover el centro solo si Rudolph rebasa la zona muerta
+    var Offset = Target.x - CenterX;
+    var DesiredX = CenterX;
+
+    if (Offset > ZoneX)
+    {
+        DesiredX = Target.x - ZoneX;
+    }
+    else if (Offset < -ZoneX)
+    {
+        DesiredX = Target.x + ZoneX;
+    }
+
+    DesiredX = clamp(
+        DesiredX,
+        HalfWidth,
+        max(HalfWidth, room_width - HalfWidth)
+    );
+
+    CenterX = lerp(CenterX, DesiredX, FollowSpeedX);
     CenterY = lerp(CenterY, DesiredY, FollowSpeed);
 }
 

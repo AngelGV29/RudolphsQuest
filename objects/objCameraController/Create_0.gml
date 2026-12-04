@@ -5,8 +5,14 @@ CameraId = -1;
 Target = noone;
 
 //Tamaño lógico de la vista
-ViewWidth = 320;
-ViewHeight = 180;
+ViewWidth = 352;//384;
+ViewHeight = 198;//216;
+
+//Zona muerta horizontal alrededor del centro de la cámara (en píxeles)
+DeadZoneX = 64;
+
+//Suavizado horizontal (1 = sin retraso)
+FollowSpeedX = 1;
 
 //Seguimiento
 FollowSpeed = 0.12;
@@ -33,8 +39,8 @@ PulseFrames = 6; //Duracion total del pulso desde que inicia hasta que regresa a
 PulseAmount = 0.08; //Porcentaje hasta donde se acerca la cámara
 
 //Enfoque al morir
-DeathZoom = 1.5;
-DeathZoomSpeed = 0.08;
+PlayerDeathZoom = 1.5;
+PlayerDeathZoomSpeed = 0.08;
 
 //Iniciar o reiniciar el pulso de daño
 StartPulse = function()
