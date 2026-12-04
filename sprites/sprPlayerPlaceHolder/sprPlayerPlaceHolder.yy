@@ -2,9 +2,9 @@
   "$GMSprite":"v2",
   "%Name":"sprPlayerPlaceholder",
   "bboxMode":1,
-  "bbox_bottom":31,
+  "bbox_bottom":32,
   "bbox_left":0,
-  "bbox_right":15,
+  "bbox_right":14,
   "bbox_top":0,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -12,18 +12,18 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"74280d56-f66b-4e4f-a17d-261f9de332f6","name":"74280d56-f66b-4e4f-a17d-261f9de332f6","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"9042e4fb-3cb5-4ce6-973e-8f3dbdfe26ed","name":"9042e4fb-3cb5-4ce6-973e-8f3dbdfe26ed","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":1,
   "gridY":1,
-  "height":32,
+  "height":33,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"879c25fe-472d-4d89-8cb9-2af9e80e5de7","blendMode":0,"displayName":"default","isLocked":false,"name":"879c25fe-472d-4d89-8cb9-2af9e80e5de7","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"a686adff-5b4c-4f89-b957-c342f71bbce9","blendMode":0,"displayName":"default","isLocked":false,"name":"a686adff-5b4c-4f89-b957-c342f71bbce9","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"sprPlayerPlaceholder",
   "nineSlice":null,
-  "origin":7,
+  "origin":9,
   "parent":{
     "name":"Rudolph",
     "path":"folders/Entidades/Vivos/Rudolph.yy",
@@ -69,13 +69,13 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"74280d56-f66b-4e4f-a17d-261f9de332f6","path":"sprites/sprPlayerPlaceholder/sprPlayerPlaceholder.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"fd1c82c6-e1ab-4d60-a59c-8ed6ff7b71f7","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"9042e4fb-3cb5-4ce6-973e-8f3dbdfe26ed","path":"sprites/sprPlayerPlaceholder/sprPlayerPlaceholder.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"e1d68315-4813-4150-bbfe-deb7fb0661df","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,
     "volume":1.0,
-    "xorigin":8,
+    "xorigin":7,
     "yorigin":32,
   },
   "swatchColours":null,
@@ -86,5 +86,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":16,
+  "width":15,
 }
