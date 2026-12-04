@@ -312,6 +312,16 @@ TakeDamage = function(DamageAmount, SourceX)
     CoyoteTimer = 0;
     JumpBufferTimer = 0;
 
+    //Pulso de cámara y vibración suave del mando
+    var CameraPulse = instance_find(objCameraController, 0);
+
+    if (instance_exists(CameraPulse))
+    {
+        CameraPulse.StartPulse();
+    }
+
+    RumbleStart(0.6, 0.3, 220);
+    
     if (Hp <= 0)
     {
         DeathFacing = -KnockbackDirection;

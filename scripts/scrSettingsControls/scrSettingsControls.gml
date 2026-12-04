@@ -250,3 +250,30 @@ function CursorMenuUpdate()
     if (global.CursorPadMode) CursorApply(cr_none);
     else CursorApply(cr_default);
 }
+
+/// @description Vibración de los mandos conectados
+function RumbleStart(Left, Right, Milliseconds)
+{
+    global.RumbleEnd = current_time + Milliseconds;
+
+    for (var Pad = 0; Pad < gamepad_get_device_count(); Pad++)
+    {
+        if (gamepad_is_connected(Pad)) gamepad_set_vibration(Pad, Left, Right);
+    }
+}
+
+function RumbleStop()
+{
+    global.RumbleEnd = 0;
+
+    for (var Pad = 0; Pad < gamepad_get_device_count(); Pad++)
+    {
+        if (gamepad_is_connected(Pad)) gamepad_set_vibration(Pad, 0, 0);
+    }
+}
+
+function RumbleUpdate()
+{
+    if (!variable_global_exists("RumbleEnd") || global.RumbleEnd == 0) return;
+    if (current_time >= global.RumbleEnd) RumbleStop();
+}
