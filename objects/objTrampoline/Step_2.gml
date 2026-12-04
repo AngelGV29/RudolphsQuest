@@ -3,7 +3,7 @@
 //Volver al sprite de reposo al terminar el rebote
 if (BounceTimer > 0)
 {
-    BounceTimer -= 1;
+    BounceTimer -= 2;
 
     if (BounceTimer == 0)
     {
