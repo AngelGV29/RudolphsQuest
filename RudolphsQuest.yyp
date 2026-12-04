@@ -43,6 +43,7 @@
     {"$GMFolder":"","%Name":"Solido base","folderPath":"folders/Entidades/No vivos/Bloques/Solido base.yy","name":"Solido base","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Terreno solido y semisolido","folderPath":"folders/Entidades/No vivos/Bloques/Terreno solido y semisolido.yy","name":"Terreno solido y semisolido","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Controladores","folderPath":"folders/Entidades/No vivos/Controladores.yy","name":"Controladores","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Camara","folderPath":"folders/Entidades/No vivos/Controladores/Camara.yy","name":"Camara","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Generadores","folderPath":"folders/Entidades/No vivos/Generadores.yy","name":"Generadores","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Meta del nivel","folderPath":"folders/Entidades/No vivos/Meta del nivel.yy","name":"Meta del nivel","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Proyectiles","folderPath":"folders/Entidades/No vivos/Proyectiles.yy","name":"Proyectiles","resourceType":"GMFolder","resourceVersion":"2.0",},
@@ -99,7 +100,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.1.1.34",
+    "IDEVersion":"2026.0.0.16",
   },
   "name":"RudolphsQuest",
   "resources":[
@@ -108,6 +109,7 @@
     {"id":{"name":"objBlockRewardEffect","path":"objects/objBlockRewardEffect/objBlockRewardEffect.yy",},},
     {"id":{"name":"objBreakableBlock","path":"objects/objBreakableBlock/objBreakableBlock.yy",},},
     {"id":{"name":"objCameraController","path":"objects/objCameraController/objCameraController.yy",},},
+    {"id":{"name":"objCameraZone","path":"objects/objCameraZone/objCameraZone.yy",},},
     {"id":{"name":"objCoin","path":"objects/objCoin/objCoin.yy",},},
     {"id":{"name":"objDebugOverlay","path":"objects/objDebugOverlay/objDebugOverlay.yy",},},
     {"id":{"name":"objDiamond","path":"objects/objDiamond/objDiamond.yy",},},
@@ -186,6 +188,7 @@
     {"id":{"name":"sprBlockFragments","path":"sprites/sprBlockFragments/sprBlockFragments.yy",},},
     {"id":{"name":"sprBlockMask","path":"sprites/sprBlockMask/sprBlockMask.yy",},},
     {"id":{"name":"sprBreakableBlock","path":"sprites/sprBreakableBlock/sprBreakableBlock.yy",},},
+    {"id":{"name":"sprCameraZone","path":"sprites/sprCameraZone/sprCameraZone.yy",},},
     {"id":{"name":"sprCapa1","path":"sprites/sprCapa1/sprCapa1.yy",},},
     {"id":{"name":"sprCapa2","path":"sprites/sprCapa2/sprCapa2.yy",},},
     {"id":{"name":"sprCapa3","path":"sprites/sprCapa3/sprCapa3.yy",},},

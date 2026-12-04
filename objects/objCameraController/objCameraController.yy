@@ -10,8 +10,8 @@
   "name":"objCameraController",
   "overriddenProperties":[],
   "parent":{
-    "name":"Controladores",
-    "path":"folders/Entidades/No vivos/Controladores.yy",
+    "name":"Camara",
+    "path":"folders/Entidades/No vivos/Controladores/Camara.yy",
   },
   "parentObjectId":null,
   "persistent":false,

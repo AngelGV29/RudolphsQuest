@@ -15,7 +15,7 @@ DeadZoneX = 64;
 FollowSpeedX = 1;
 
 //Seguimiento
-FollowSpeed = 0.12;
+FollowSpeed = 0.05;
 TargetOffsetY = -16;
 
 //Posición interna sin redondear
@@ -28,6 +28,12 @@ Initialized = false;
 //Centro actual de la cámara
 CenterX = 0;
 CenterY = 0;
+
+//Última zona de control encontrada (para conservarla si no hay otra)
+LastZoneBottomY = undefined;
+
+//Si es true, sin zona debajo se conserva la última; si es false, se usa el borde inferior de la room
+HoldLastZone = false;
 
 //Zoom base: 1 es normal y un valor mayor acerca la cámara
 ZoomCurrent = 1;
@@ -47,3 +53,4 @@ StartPulse = function()
 {
     PulseTimer = PulseFrames;
 };
+

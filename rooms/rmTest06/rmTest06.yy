@@ -44,6 +44,9 @@
     {"name":"inst_432D8A50","path":"rooms/rmTest06/rmTest06.yy",},
     {"name":"inst_52B52BA3","path":"rooms/rmTest06/rmTest06.yy",},
     {"name":"inst_58D7A601","path":"rooms/rmTest06/rmTest06.yy",},
+    {"name":"inst_16916C65","path":"rooms/rmTest06/rmTest06.yy",},
+    {"name":"inst_1C4631B7","path":"rooms/rmTest06/rmTest06.yy",},
+    {"name":"inst_3B397623","path":"rooms/rmTest06/rmTest06.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -54,6 +57,9 @@
         {"$GMRInstance":"v4","%Name":"inst_294B3AE1","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_294B3AE1","objectId":{"name":"objLevelController","path":"objects/objLevelController/objLevelController.yy",},"properties":[
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"objLevelController","path":"objects/objLevelController/objLevelController.yy",},"propertyId":{"name":"TimeLimitSeconds","path":"objects/objLevelController/objLevelController.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"60",},
           ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":0.0,"y":448.0,},
+        {"$GMRInstance":"v4","%Name":"inst_16916C65","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_16916C65","objectId":{"name":"objCameraZone","path":"objects/objCameraZone/objCameraZone.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":32.0,"scaleY":1.0,"x":0.0,"y":272.0,},
+        {"$GMRInstance":"v4","%Name":"inst_1C4631B7","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_1C4631B7","objectId":{"name":"objCameraZone","path":"objects/objCameraZone/objCameraZone.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":0.0,"y":256.0,},
+        {"$GMRInstance":"v4","%Name":"inst_3B397623","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_3B397623","objectId":{"name":"objCameraZone","path":"objects/objCameraZone/objCameraZone.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":32.0,"scaleY":1.0,"x":0.0,"y":64.0,},
       ],"layers":[],"name":"System","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRInstanceLayer":"","%Name":"Effects","depth":100,"effectEnabled":true,"effectType":null,"gridX":16,"gridY":16,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[],"layers":[],"name":"Effects","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRInstanceLayer":"","%Name":"Projectiles","depth":200,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[],"layers":[],"name":"Projectiles","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
