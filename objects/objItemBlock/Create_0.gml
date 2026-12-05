@@ -146,6 +146,15 @@ ReleaseContent = function()
     {
         //Los corazones y demás recogibles físicos permanecen
         ResolveSolidOverlap(Drop, 32);
+
+        //Salen con el mismo impulso que al activar un bloque debajo
+        if (
+            ContentObject == objPickupPhysical
+            || object_is_ancestor(ContentObject, objPickupPhysical)
+        )
+        {
+            Drop.ReceiveBlockBump(PickupBumpSpeed);
+        }
     }
 
     RemainingCount -= 1;

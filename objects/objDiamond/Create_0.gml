@@ -6,6 +6,9 @@ CanCollectByThrown = true;
 
 PickupSound = sndCollectDiamond;
 
+//Color del efecto de texto flotante
+EffectColor = #2CE8F5;
+
 //Duraciones según los Steps configurados
 var StepsPerSecond = game_get_speed(gamespeed_fps);
 
