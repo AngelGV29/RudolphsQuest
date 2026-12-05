@@ -12,12 +12,28 @@ HasLifetime = false;
 
 //Sonido provisional hasta tener uno propio
 PickupSound = sndCollectGoldenHeart;
+//Color del efecto de texto flotante
+EffectColor = #FEE761;
+
+//Texto cuando el escudo ya está completo
+MaxText = "MAX SP";
 
 image_speed = 0;
 
 ApplyReward = function(Game, Player)
 {
-    Player.AddShield(ShieldAmount);
+    RewardAmount = Player.AddShield(ShieldAmount);
 
     return true;
+};
+
+
+GetEffectText = function(Game, Player, PointsGained)
+{
+    if (RewardAmount > 0)
+    {
+        return "+" + string(RewardAmount) + "SP";
+    }
+
+    return MaxText;
 };

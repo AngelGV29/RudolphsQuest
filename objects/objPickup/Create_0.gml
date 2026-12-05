@@ -13,6 +13,43 @@ PickupSoundPriority = 1;
 CurrentNumSounds = 0;
 MaxSounds = 3;
 
+//Texto flotante al recoger
+EffectEnabled = true;
+EffectColor = c_white;
+EffectObject = objPickupTextEffect;
+
+//Cantidad realmente concedida (vida o escudo), para el texto
+RewardAmount = 0;
+
+//Texto del efecto; los hijos pueden reemplazarlo
+GetEffectText = function(Game, Player, PointsGained)
+{
+    if (PointsGained > 0)
+    {
+        return "+" + string(PointsGained) + "pt";
+    }
+
+    return "";
+};
+
+//Generar el efecto si procede
+ShowPickupEffect = function(Game, Player, PointsGained)
+{
+    if (!EffectEnabled)
+    {
+        return;
+    }
+
+    var Text = GetEffectText(Game, Player, PointsGained);
+
+    if (Text == "")
+    {
+        return;
+    }
+
+    Game.SpawnTextEffect(EffectObject, Text, EffectColor);
+};
+
 //Reproducir recogidas con superposición limitada
 PlayPickupSound = function(Game)
 {
@@ -108,14 +145,19 @@ TryCollect = function(Player, ByThrown)
     //Bloquear cualquier segundo intento
     Collected = true;
 
+    var ScoreBefore = Game.Score;
+
     if (!ApplyReward(Game, Player))
     {
         Collected = false;
         return false;
     }
-    
-    //Sonar únicamente después de conceder la recompensa
+
+    var PointsGained = Game.Score - ScoreBefore;
+
+    //Sonar y mostrar el efecto únicamente después de conceder la recompensa
     PlayPickupSound(Game);
+    ShowPickupEffect(Game, Player, PointsGained);
 
     instance_destroy();
 

@@ -56,6 +56,40 @@ ExtraLifeSoundVoice = -1;
 ExtraLifeSoundPriority = 5;
 ExtraLifeSoundGain = 1;
 
+//Efectos de texto flotante generados desde Rudolph
+EffectOffsetY = 24;       //altura sobre los pies de Rudolph
+EffectStackSpacing = 10;  //separación entre efectos simultáneos
+EffectStackMax = 3;
+
+SpawnTextEffect = function(EffectObject, Text, Color = undefined)
+{
+    var Player = instance_find(objPlayer, 0);
+
+    if (!instance_exists(Player) || !object_exists(EffectObject))
+    {
+        return noone;
+    }
+
+    //Escalonar los efectos que coinciden en el tiempo
+    var Stack = min(instance_number(objTextEffect), EffectStackMax);
+
+    var Effect = instance_create_layer(
+        Player.x,
+        Player.y - EffectOffsetY - Stack * EffectStackSpacing,
+        "Effects",
+        EffectObject
+    );
+
+    Effect.EffectText = Text;
+
+    if (!is_undefined(Color))
+    {
+        Effect.EffectColor = Color;
+    }
+
+    return Effect;
+};
+
 //Comenzar un nuevo intento del nivel
 ResetLevelStats = function()
 {
@@ -148,7 +182,6 @@ AddScore = function(Amount)
     LevelScore += Points;
 };
 
-//Añadir vidas y avisar solamente si aumentaron
 //Conceder una recompensa de vidas y reproducir su aviso
 AddLives = function(Amount)
 {
@@ -186,6 +219,21 @@ AddLives = function(Amount)
         );
     }
 
+    //Efecto visual de vida extra
+    var LifeGain = Lives - PreviousLives;
+    var LifeText = "MAX UP"; //Si está al máximo, no entra en ninguno de los if
+
+    if (LifeGain == 1)
+    {
+        LifeText = "1UP";
+    }
+    else if (LifeGain > 1)
+    {
+        LifeText = string(LifeGain) + "UP";
+    }
+
+    SpawnTextEffect(objExtraLiveTextEffect, LifeText);
+    
     return Lives - PreviousLives;
 };
 
