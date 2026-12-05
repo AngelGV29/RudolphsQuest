@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.19668934,
+  "duration":0.122517005,
   "exportDir":"",
   "name":"sndEnemyHitted",
   "parent":{
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"sndEnemyHitted.mp3",
+  "soundFile":"sndEnemyHitted.wav",
   "volume":1.0,
 }

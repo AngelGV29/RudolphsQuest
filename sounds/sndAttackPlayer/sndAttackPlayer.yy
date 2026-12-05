@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.7168027,
+  "duration":0.45331067,
   "exportDir":"",
   "name":"sndAttackPlayer",
   "parent":{
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"sndAttackPlayer.mp3",
-  "volume":0.7,
+  "soundFile":"sndAttackPlayer.wav",
+  "volume":1.0,
 }

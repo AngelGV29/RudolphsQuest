@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.82857144,
+  "duration":0.5766213,
   "exportDir":"",
   "name":"sndThrowEnemy",
   "parent":{
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"sndThrowEnemy.mp3",
-  "volume":0.5,
+  "soundFile":"sndThrowEnemy.wav",
+  "volume":1.0,
 }
