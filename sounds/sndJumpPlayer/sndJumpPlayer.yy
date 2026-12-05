@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.78163266,
+  "duration":0.5529705,
   "exportDir":"",
   "name":"sndJumpPlayer",
   "parent":{
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"sndJumpPlayer.mp3",
-  "volume":0.5,
+  "soundFile":"sndJumpPlayer.wav",
+  "volume":1.0,
 }
