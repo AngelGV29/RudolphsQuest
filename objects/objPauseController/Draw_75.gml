@@ -24,15 +24,15 @@ if (State == PAUSE_STATE.REQUESTED)
 
     // objGame no actualiza el mundo y debe poder resolver la salida o el reinicio
     FrozenInstances = [];
-    var Count = instance_number(all);
-    for (var Index = 0; Index < Count; Index++)
-    {
-        var InstanceId = instance_find(all, Index);
-        if (InstanceId != noone && InstanceId != id && InstanceId.object_index != objGame)
-            array_push(FrozenInstances, InstanceId);
-    }
-    for (var Index = 0; Index < array_length(FrozenInstances); Index++)
-        instance_deactivate_object(FrozenInstances[Index]);
+var Count = instance_number(all);
+for (var Index = 0; Index < Count; Index++)
+{
+    var InstanceId = instance_find(all, Index);
+    if (InstanceId != noone && InstanceId != id && InstanceId.object_index != objGame && InstanceId.object_index != objHud)
+        array_push(FrozenInstances, InstanceId);
+}
+for (var Index = 0; Index < array_length(FrozenInstances); Index++)
+    instance_deactivate_object(FrozenInstances[Index]);
 
     State = PAUSE_STATE.OPEN;
     Focus = 0;
@@ -84,6 +84,17 @@ draw_set_color(c_black);
 draw_set_alpha(0.52);
 draw_rectangle(0, 0, 640, 360, false);
 draw_set_alpha(1);
+//La GUI de gameplay permanece visible detrás del menú
+var HudInstance = instance_find(objHud, 0);
+
+if (instance_exists(HudInstance))
+{
+    var MenuMatrix = matrix_get(matrix_world);
+
+    matrix_set(matrix_world, PrevWorld);
+    HudInstance.DrawHud();
+    matrix_set(matrix_world, MenuMatrix);
+}
 draw_set_color(#f6ce75);
 draw_rectangle(165, 24, 475, 333, false);
 draw_set_color(#1a263c);
