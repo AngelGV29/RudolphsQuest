@@ -196,6 +196,7 @@
     {"id":{"name":"sndStartGame","path":"sounds/sndStartGame/sndStartGame.yy",},},
     {"id":{"name":"sndThrowEnemy","path":"sounds/sndThrowEnemy/sndThrowEnemy.yy",},},
     {"id":{"name":"sndTrampoline","path":"sounds/sndTrampoline/sndTrampoline.yy",},},
+    {"id":{"name":"Icono_Juego","path":"sprites/Icono_Juego/Icono_Juego.yy",},},
     {"id":{"name":"sprBlockFragments","path":"sprites/sprBlockFragments/sprBlockFragments.yy",},},
     {"id":{"name":"sprBlockMask","path":"sprites/sprBlockMask/sprBlockMask.yy",},},
     {"id":{"name":"sprBreakableBlock","path":"sprites/sprBreakableBlock/sprBreakableBlock.yy",},},
