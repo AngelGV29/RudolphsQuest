@@ -24,15 +24,15 @@ if (State == PAUSE_STATE.REQUESTED)
 
     // objGame no actualiza el mundo y debe poder resolver la salida o el reinicio
     FrozenInstances = [];
-    var Count = instance_number(all);
-    for (var Index = 0; Index < Count; Index++)
-    {
-        var InstanceId = instance_find(all, Index);
-        if (InstanceId != noone && InstanceId != id && InstanceId.object_index != objGame)
-            array_push(FrozenInstances, InstanceId);
-    }
-    for (var Index = 0; Index < array_length(FrozenInstances); Index++)
-        instance_deactivate_object(FrozenInstances[Index]);
+var Count = instance_number(all);
+for (var Index = 0; Index < Count; Index++)
+{
+    var InstanceId = instance_find(all, Index);
+    if (InstanceId != noone && InstanceId != id && InstanceId.object_index != objGame && InstanceId.object_index != objHud)
+        array_push(FrozenInstances, InstanceId);
+}
+for (var Index = 0; Index < array_length(FrozenInstances); Index++)
+    instance_deactivate_object(FrozenInstances[Index]);
 
     State = PAUSE_STATE.OPEN;
     Focus = 0;
@@ -52,6 +52,15 @@ if (Queued != PAUSE_ACTION.NONE)
     FrozenInstances = [];
     if (surface_exists(FrozenFrame))
         draw_surface_stretched(FrozenFrame, 0, 0, display_get_gui_width(), display_get_gui_height());
+    
+    //Redibujar la GUI para que no desaparezca durante este cuadro
+    var ResumeHud = instance_find(objHud, 0);
+
+    if (instance_exists(ResumeHud))
+    {
+        ResumeHud.DrawHud();
+    }
+    
     State = PAUSE_STATE.RUNNING;
 
     var Game = instance_find(objGame, 0);
@@ -79,7 +88,17 @@ draw_set_valign(fa_middle);
 draw_set_color(#131c30);
 if (surface_exists(FrozenFrame)) draw_surface_stretched(FrozenFrame, 0, 0, 640, 360);
 else draw_rectangle(0, 0, 640, 360, false);
+//La GUI de gameplay se dibuja antes del oscurecimiento para que se oscurezca como el resto
+var HudInstance = instance_find(objHud, 0);
 
+if (instance_exists(HudInstance))
+{
+    var MenuMatrix = matrix_get(matrix_world);
+
+    matrix_set(matrix_world, PrevWorld);
+    HudInstance.DrawHud();
+    matrix_set(matrix_world, MenuMatrix);
+}
 draw_set_color(c_black);
 draw_set_alpha(0.52);
 draw_rectangle(0, 0, 640, 360, false);
