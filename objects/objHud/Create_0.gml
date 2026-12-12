@@ -24,19 +24,21 @@ if (instance_exists(CameraRef))
 display_set_gui_size(GuiWidth, GuiHeight);
 
 //Distribución en píxeles de GUI
-MarginX = 3; //separación con los costados
-MarginY = 3; //separación con el borde superior
-IconSize = 16;
-RowHeight = 16;
-RowGap = 2; //separación entre filas
-ElementGap = 4; //separación entre elementos
-TextGap = 2; //separación entre icono y texto
+MarginX = 2; //separación con los costados
+MarginY = 2; //separación con el borde superior
+IconSize = 14;
+RowHeight = 14;
+RowGap = 1; //separación entre filas
+ElementGap = 2; //separación entre elementos
+TextGap = 1; //separación entre icono y texto
 IconGap = 0; //separación entre corazones o esmeraldas contiguos
 TextOffsetY = 0; //ajuste vertical fino del texto
 
 //Formato
 CounterDigits = 2;
 ScoreDigits = 10;
+TimeDigits = 3; //dígitos reservados para el tiempo, para que el grupo no se mueva
+LetterSpacing = 1; //píxeles extra entre letras (negativo = más juntas)
 
 //Texto
 TextFont = fntHud;
@@ -95,12 +97,58 @@ DrawIcon = function(Sprite, X, Y)
     );
 };
 
-//Texto centrado verticalmente en su fila, con borde opcional
-DrawLabel = function(X, RowY, Text)
+//Ancho de un texto con el espaciado entre letras
+MeasureText = function(Text)
+{
+    var Length = string_length(Text);
+
+    if (Length == 0)
+    {
+        return 0;
+    }
+
+    var Total = 0;
+
+    for (var CharIndex = 1; CharIndex <= Length; CharIndex += 1)
+    {
+        Total += string_width(string_char_at(Text, CharIndex));
+    }
+
+    return Total + (Length - 1) * LetterSpacing;
+};
+
+//Dibuja un texto letra por letra, desde X hacia la derecha
+DrawChars = function(X, Y, Text)
+{
+    var CharX = X;
+    var Length = string_length(Text);
+
+    for (var CharIndex = 1; CharIndex <= Length; CharIndex += 1)
+    {
+        var Character = string_char_at(Text, CharIndex);
+
+        draw_text(CharX, Y, Character);
+        CharX += string_width(Character) + LetterSpacing;
+    }
+};
+
+//Texto centrado verticalmente en su fila, con borde opcional y alineación propia
+DrawLabel = function(X, RowY, Text, HAlign = fa_left)
 {
     var TextX = floor(X);
+
+    if (HAlign == fa_center)
+    {
+        TextX = floor(X - MeasureText(Text) * 0.5);
+    }
+    else if (HAlign == fa_right)
+    {
+        TextX = floor(X - MeasureText(Text));
+    }
+
     var TextY = floor(RowY + RowHeight * 0.5 + TextOffsetY);
 
+    //Primero todos los bordes y después el relleno, para que no se tapen entre letras
     if (OutlineEnabled)
     {
         draw_set_color(OutlineColor);
@@ -111,14 +159,14 @@ DrawLabel = function(X, RowY, Text)
             {
                 if (OffsetX != 0 || OffsetY != 0)
                 {
-                    draw_text(TextX + OffsetX, TextY + OffsetY, Text);
+                    DrawChars(TextX + OffsetX, TextY + OffsetY, Text);
                 }
             }
         }
     }
 
     draw_set_color(TextColor);
-    draw_text(TextX, TextY, Text);
+    DrawChars(TextX, TextY, Text);
 };
 
 DrawHud = function()
@@ -143,35 +191,21 @@ DrawHud = function()
 
     draw_set_font(TextFont);
     draw_set_alpha(1);
+    draw_set_halign(fa_left);
     draw_set_valign(fa_middle);
 
     var GuiW = display_get_gui_width();
     var RightX = GuiW - MarginX;
     var Row1Y = MarginY;
     var Row2Y = MarginY + RowHeight + RowGap;
+    var CounterWidth = MeasureText(string_repeat("0", CounterDigits));
     var X = MarginX;
 
-    //Izquierda, fila 1: vidas, monedas y diamantes
-    var Icons = [SprLives, SprCoin, SprDiamond];
-    var Values = [Game.Lives, Game.Coins, Game.Diamonds];
-    var CounterWidth = string_width(string_repeat("0", CounterDigits));
+    //Izquierda, fila 1: vidas y corazones (el escudo se superpone a la salud)
+    DrawIcon(SprLives, X, Row1Y);
+    DrawLabel(X + IconSize + TextGap, Row1Y, string(Game.Lives));
 
-    draw_set_halign(fa_left);
-
-    for (var CounterIndex = 0; CounterIndex < 3; CounterIndex += 1)
-    {
-        DrawIcon(Icons[CounterIndex], X, Row1Y);
-        DrawLabel(
-            X + IconSize + TextGap,
-            Row1Y,
-            string(Values[CounterIndex])
-        );
-
-        X += IconSize + TextGap + CounterWidth + ElementGap;
-    }
-
-    //Izquierda, fila 2: corazones de HP y escudo (se pierden de derecha a izquierda)
-    X = MarginX;
+    X += IconSize + TextGap + CounterWidth + ElementGap;
 
     for (var HeartIndex = 0; HeartIndex < Data.MaxHp; HeartIndex += 1)
     {
@@ -182,25 +216,44 @@ DrawHud = function()
             HeartSprite = SprHeart;
         }
 
-        DrawIcon(HeartSprite, X, Row2Y);
+        if (HeartIndex < Data.Shield)
+        {
+            HeartSprite = SprShield;
+        }
+
+        DrawIcon(HeartSprite, X, Row1Y);
         X += IconSize + IconGap;
     }
 
-    X += ElementGap - IconGap;
+    //Izquierda, fila 2: monedas y diamantes
+    var Icons = [SprCoin, SprDiamond];
+    var Values = [Game.Coins, Game.Diamonds];
 
-    for (var ShieldIndex = 0; ShieldIndex < min(Data.Shield, Data.MaxShield); ShieldIndex += 1)
+    X = MarginX;
+
+    for (var CounterIndex = 0; CounterIndex < 2; CounterIndex += 1)
     {
-        DrawIcon(SprShield, X, Row2Y);
-        X += IconSize + IconGap;
+        DrawIcon(Icons[CounterIndex], X, Row2Y);
+        DrawLabel(
+            X + IconSize + TextGap,
+            Row2Y,
+            string(Values[CounterIndex])
+        );
+
+        X += IconSize + TextGap + CounterWidth + ElementGap;
     }
 
-    //Centro: icono del temporizador arriba y tiempo debajo
+    //Centro, fila 1: icono del temporizador y tiempo, centrados como un grupo
     if (Data.TimerEnabled)
     {
-        DrawIcon(SprTimer, GuiW * 0.5 - IconSize * 0.5, Row1Y);
+        var TimeText = string(Data.TimeSeconds);
+        var TimeSlots = max(TimeDigits, string_length(TimeText));
+        var TimeWidth = MeasureText(string_repeat("0", TimeSlots));
+        var GroupWidth = IconSize + TextGap + TimeWidth;
+        var GroupX = GuiW * 0.5 - GroupWidth * 0.5;
 
-        draw_set_halign(fa_center);
-        DrawLabel(GuiW * 0.5, Row2Y, string(Data.TimeSeconds));
+        DrawIcon(SprTimer, GroupX, Row1Y);
+        DrawLabel(GroupX + IconSize + TextGap, Row1Y, TimeText);
     }
 
     //Derecha, fila 1: puntaje de 10 dígitos
@@ -211,14 +264,13 @@ DrawHud = function()
         "0"
     );
 
-    draw_set_halign(fa_right);
-    DrawLabel(RightX, Row1Y, ScoreText);
+    DrawLabel(RightX, Row1Y, ScoreText, fa_right);
 
     if (SprScore != -1)
     {
         DrawIcon(
             SprScore,
-            RightX - string_width(ScoreText) - TextGap - IconSize,
+            RightX - MeasureText(ScoreText) - TextGap - IconSize,
             Row1Y
         );
     }
