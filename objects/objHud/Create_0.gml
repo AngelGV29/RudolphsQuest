@@ -26,19 +26,22 @@ display_set_gui_size(GuiWidth, GuiHeight);
 //Distribución en píxeles de GUI
 MarginX = 2; //separación con los costados
 MarginY = 2; //separación con el borde superior
-IconSize = 14;
 RowHeight = 14;
-RowGap = 1; //separación entre filas
-ElementGap = 2; //separación entre elementos
-TextGap = 1; //separación entre icono y texto
+RowGap = 2; //separación entre filas
+ElementGap = 3; //separación entre elementos
+TextGap = 2; //separación entre icono y texto
 IconGap = 0; //separación entre corazones o esmeraldas contiguos
 TextOffsetY = 0; //ajuste vertical fino del texto
+ScoreLabel = "SCORE:";
+ScoreLabelGap = 3; //separación entre "SCORE:" y los dígitos
+DebugGuides = true; //true = dibuja el contorno de cada fila para calibrar
+LivesPrefix = "x";  //texto antes del número de vidas
 
 //Formato
 CounterDigits = 2;
 ScoreDigits = 10;
 TimeDigits = 3; //dígitos reservados para el tiempo, para que el grupo no se mueva
-LetterSpacing = 1; //píxeles extra entre letras (negativo = más juntas)
+LetterSpacing = 2; //píxeles extra entre letras (negativo = más juntas)
 
 //Texto
 TextFont = fntHud;
@@ -82,19 +85,43 @@ RefreshData = function()
     }
 };
 
-DrawIcon = function(Sprite, X, Y)
+//Ancho y alto reales del dibujo, según la máscara de colisión del sprite
+IconWidth = function(Sprite)
 {
     if (Sprite == -1)
     {
-        return;
+        return 0;
     }
 
-    draw_sprite(
-        Sprite,
-        0,
-        floor(X) + sprite_get_xoffset(Sprite),
-        floor(Y) + sprite_get_yoffset(Sprite)
-    );
+    return sprite_get_bbox_right(Sprite) - sprite_get_bbox_left(Sprite) + 1;
+};
+
+IconHeight = function(Sprite)
+{
+    if (Sprite == -1)
+    {
+        return 0;
+    }
+
+    return sprite_get_bbox_bottom(Sprite) - sprite_get_bbox_top(Sprite) + 1;
+};
+
+//Dibuja el icono con su borde izquierdo en X y centrado en la altura de la fila.
+//Devuelve el ancho del dibujo. Requiere origen (0, 0).
+DrawIcon = function(Sprite, X, RowY)
+{
+    if (Sprite == -1)
+    {
+        return 0;
+    }
+
+    var ArtHeight = IconHeight(Sprite);
+    var DrawX = floor(X) - sprite_get_bbox_left(Sprite);
+    var DrawY = RowY + floor((RowHeight - ArtHeight) * 0.5) - sprite_get_bbox_top(Sprite);
+
+    draw_sprite(Sprite, 0, DrawX, DrawY);
+
+    return IconWidth(Sprite);
 };
 
 //Ancho de un texto con el espaciado entre letras
@@ -200,12 +227,15 @@ DrawHud = function()
     var Row2Y = MarginY + RowHeight + RowGap;
     var CounterWidth = MeasureText(string_repeat("0", CounterDigits));
     var X = MarginX;
+    var IconW = 0;
 
     //Izquierda, fila 1: vidas y corazones (el escudo se superpone a la salud)
-    DrawIcon(SprLives, X, Row1Y);
-    DrawLabel(X + IconSize + TextGap, Row1Y, string(Game.Lives));
+var LivesWidth = MeasureText(LivesPrefix + string_repeat("0", CounterDigits));
 
-    X += IconSize + TextGap + CounterWidth + ElementGap;
+IconW = DrawIcon(SprLives, X, Row1Y);
+DrawLabel(X + IconW + TextGap, Row1Y, LivesPrefix + string(Game.Lives));
+
+X += IconW + TextGap + LivesWidth + ElementGap;
 
     for (var HeartIndex = 0; HeartIndex < Data.MaxHp; HeartIndex += 1)
     {
@@ -221,8 +251,7 @@ DrawHud = function()
             HeartSprite = SprShield;
         }
 
-        DrawIcon(HeartSprite, X, Row1Y);
-        X += IconSize + IconGap;
+        X += DrawIcon(HeartSprite, X, Row1Y) + IconGap;
     }
 
     //Izquierda, fila 2: monedas y diamantes
@@ -233,14 +262,14 @@ DrawHud = function()
 
     for (var CounterIndex = 0; CounterIndex < 2; CounterIndex += 1)
     {
-        DrawIcon(Icons[CounterIndex], X, Row2Y);
+        IconW = DrawIcon(Icons[CounterIndex], X, Row2Y);
         DrawLabel(
-            X + IconSize + TextGap,
+            X + IconW + TextGap,
             Row2Y,
             string(Values[CounterIndex])
         );
 
-        X += IconSize + TextGap + CounterWidth + ElementGap;
+        X += IconW + TextGap + CounterWidth + ElementGap;
     }
 
     //Centro, fila 1: icono del temporizador y tiempo, centrados como un grupo
@@ -249,14 +278,15 @@ DrawHud = function()
         var TimeText = string(Data.TimeSeconds);
         var TimeSlots = max(TimeDigits, string_length(TimeText));
         var TimeWidth = MeasureText(string_repeat("0", TimeSlots));
-        var GroupWidth = IconSize + TextGap + TimeWidth;
+        var TimerW = IconWidth(SprTimer);
+        var GroupWidth = TimerW + TextGap + TimeWidth;
         var GroupX = GuiW * 0.5 - GroupWidth * 0.5;
 
         DrawIcon(SprTimer, GroupX, Row1Y);
-        DrawLabel(GroupX + IconSize + TextGap, Row1Y, TimeText);
+        DrawLabel(GroupX + TimerW + TextGap, Row1Y, TimeText);
     }
 
-    //Derecha, fila 1: puntaje de 10 dígitos
+    //Derecha, fila 1: "SCORE:" y puntaje de 10 dígitos
     var ScoreLimit = power(10, ScoreDigits) - 1;
     var ScoreText = string_replace_all(
         string_format(min(Game.Score, ScoreLimit), ScoreDigits, 0),
@@ -265,19 +295,17 @@ DrawHud = function()
     );
 
     DrawLabel(RightX, Row1Y, ScoreText, fa_right);
-
-    if (SprScore != -1)
-    {
-        DrawIcon(
-            SprScore,
-            RightX - MeasureText(ScoreText) - TextGap - IconSize,
-            Row1Y
-        );
-    }
+    DrawLabel(
+        RightX - MeasureText(ScoreText) - ScoreLabelGap,
+        Row1Y,
+        ScoreLabel,
+        fa_right
+    );
 
     //Derecha, fila 2: esmeraldas del nivel
     var EmeraldCount = array_length(Game.AttemptEmeralds);
-    var BlockWidth = EmeraldCount * IconSize + (EmeraldCount - 1) * IconGap;
+    var EmeraldW = IconWidth(SprEmerald);
+    var BlockWidth = EmeraldCount * EmeraldW + (EmeraldCount - 1) * IconGap;
 
     X = RightX - BlockWidth;
 
@@ -290,8 +318,16 @@ DrawHud = function()
             EmeraldSprite = SprEmerald;
         }
 
-        DrawIcon(EmeraldSprite, X, Row2Y);
-        X += IconSize + IconGap;
+        X += DrawIcon(EmeraldSprite, X, Row2Y) + IconGap;
+    }
+
+    //Guías de calibración: contorno de cada fila
+    if (DebugGuides)
+    {
+        draw_set_color(c_fuchsia);
+        draw_set_alpha(0.6);
+        draw_rectangle(0, Row1Y, GuiW - 1, Row1Y + RowHeight - 1, true);
+        draw_rectangle(0, Row2Y, GuiW - 1, Row2Y + RowHeight - 1, true);
     }
 
     draw_set_font(PreviousFont);
