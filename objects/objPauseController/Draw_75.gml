@@ -52,6 +52,15 @@ if (Queued != PAUSE_ACTION.NONE)
     FrozenInstances = [];
     if (surface_exists(FrozenFrame))
         draw_surface_stretched(FrozenFrame, 0, 0, display_get_gui_width(), display_get_gui_height());
+    
+    //Redibujar la GUI para que no desaparezca durante este cuadro
+    var ResumeHud = instance_find(objHud, 0);
+
+    if (instance_exists(ResumeHud))
+    {
+        ResumeHud.DrawHud();
+    }
+    
     State = PAUSE_STATE.RUNNING;
 
     var Game = instance_find(objGame, 0);
@@ -79,12 +88,7 @@ draw_set_valign(fa_middle);
 draw_set_color(#131c30);
 if (surface_exists(FrozenFrame)) draw_surface_stretched(FrozenFrame, 0, 0, 640, 360);
 else draw_rectangle(0, 0, 640, 360, false);
-
-draw_set_color(c_black);
-draw_set_alpha(0.52);
-draw_rectangle(0, 0, 640, 360, false);
-draw_set_alpha(1);
-//La GUI de gameplay permanece visible detrás del menú
+//La GUI de gameplay se dibuja antes del oscurecimiento para que se oscurezca como el resto
 var HudInstance = instance_find(objHud, 0);
 
 if (instance_exists(HudInstance))
@@ -95,6 +99,10 @@ if (instance_exists(HudInstance))
     HudInstance.DrawHud();
     matrix_set(matrix_world, MenuMatrix);
 }
+draw_set_color(c_black);
+draw_set_alpha(0.52);
+draw_rectangle(0, 0, 640, 360, false);
+draw_set_alpha(1);
 draw_set_color(#f6ce75);
 draw_rectangle(165, 24, 475, 333, false);
 draw_set_color(#1a263c);

@@ -32,10 +32,18 @@ ElementGap = 3; //separación entre elementos
 TextGap = 2; //separación entre icono y texto
 IconGap = 0; //separación entre corazones o esmeraldas contiguos
 TextOffsetY = 0; //ajuste vertical fino del texto
+LivesPrefix = "x"; //texto antes del número de vidas
 ScoreLabel = "SCORE:";
 ScoreLabelGap = 3; //separación entre "SCORE:" y los dígitos
-DebugGuides = true; //true = dibuja el contorno de cada fila para calibrar
-LivesPrefix = "x";  //texto antes del número de vidas
+DebugGuides = false; //true = dibuja el contorno de cada fila para calibrar
+
+//Transparencia cuando el jugador sube hasta el HUD
+FadeEnabled = true;
+FadeAlpha = 0.35; //opacidad mientras el jugador está en la franja del HUD
+FadeSpeed = 0.2; //velocidad de cambio por cuadro (0 a 1)
+FadePaddingY = 3; //píxeles extra bajo la segunda fila
+HudAlpha = 1;
+HudSurface = -1;
 
 //Formato
 CounterDigits = 2;
@@ -196,7 +204,7 @@ DrawLabel = function(X, RowY, Text, HAlign = fa_left)
     DrawChars(TextX, TextY, Text);
 };
 
-DrawHud = function()
+DrawHudContent = function()
 {
     if (!instance_exists(Game))
     {
@@ -335,6 +343,67 @@ X += IconW + TextGap + LivesWidth + ElementGap;
     draw_set_alpha(PreviousAlpha);
     draw_set_halign(PreviousHAlign);
     draw_set_valign(PreviousVAlign);
+};
+
+//Ajusta la opacidad según si el jugador está dentro de la franja del HUD
+UpdateFade = function()
+{
+    var Player = instance_find(objPlayer, 0);
+
+    //En pausa el jugador no existe: se conserva el último valor
+    if (!instance_exists(Player))
+    {
+        return;
+    }
+
+    var Target = 1;
+
+    if (FadeEnabled)
+    {
+        var CameraId = view_camera[0];
+        var ScaleY = display_get_gui_height() / max(1, camera_get_view_height(CameraId));
+        var PlayerTop = (Player.bbox_top - camera_get_view_y(CameraId)) * ScaleY;
+        var BandBottom = MarginY + RowHeight * 2 + RowGap + FadePaddingY;
+
+        if (PlayerTop < BandBottom)
+        {
+            Target = FadeAlpha;
+        }
+    }
+
+    HudAlpha = lerp(HudAlpha, Target, FadeSpeed);
+
+    if (abs(HudAlpha - Target) < 0.01)
+    {
+        HudAlpha = Target;
+    }
+};
+
+//Dibuja la GUI, con transparencia de grupo cuando hace falta
+DrawHud = function()
+{
+    UpdateFade();
+
+    if (HudAlpha >= 0.999)
+    {
+        DrawHudContent();
+        return;
+    }
+
+    var SurfaceW = display_get_gui_width();
+    var SurfaceH = display_get_gui_height();
+
+    if (!surface_exists(HudSurface))
+    {
+        HudSurface = surface_create(SurfaceW, SurfaceH);
+    }
+
+    surface_set_target(HudSurface);
+    draw_clear_alpha(c_black, 0);
+    DrawHudContent();
+    surface_reset_target();
+
+    draw_surface_ext(HudSurface, 0, 0, 1, 1, 0, c_white, HudAlpha);
 };
 
 RefreshData();
