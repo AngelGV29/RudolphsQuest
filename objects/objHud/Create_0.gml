@@ -32,6 +32,7 @@ ElementGap = 3; //separación entre elementos
 TextGap = 2; //separación entre icono y texto
 IconGap = 0; //separación entre corazones o esmeraldas contiguos
 TextOffsetY = 0; //ajuste vertical fino del texto
+LivesIconOffsetY = -5;  //ajuste vertical fino del icono de vidas
 LivesPrefix = "x"; //texto antes del número de vidas
 ScoreLabel = "SCORE:";
 ScoreLabelGap = 3; //separación entre "SCORE:" y los dígitos
@@ -114,18 +115,23 @@ IconHeight = function(Sprite)
     return sprite_get_bbox_bottom(Sprite) - sprite_get_bbox_top(Sprite) + 1;
 };
 
-//Dibuja el icono con su borde izquierdo en X y centrado en la altura de la fila.
-//Devuelve el ancho del dibujo. Requiere origen (0, 0).
-DrawIcon = function(Sprite, X, RowY)
+//Dibuja el icono con su borde izquierdo en X y centrado verticalmente en su área
+//(por defecto, una fila). Devuelve el ancho del dibujo. Requiere origen (0, 0).
+DrawIcon = function(Sprite, X, RowY, AreaHeight = -1)
 {
     if (Sprite == -1)
     {
         return 0;
     }
 
+    if (AreaHeight < 0)
+    {
+        AreaHeight = RowHeight;
+    }
+
     var ArtHeight = IconHeight(Sprite);
     var DrawX = floor(X) - sprite_get_bbox_left(Sprite);
-    var DrawY = RowY + floor((RowHeight - ArtHeight) * 0.5) - sprite_get_bbox_top(Sprite);
+    var DrawY = RowY + floor((AreaHeight - ArtHeight) * 0.5) - sprite_get_bbox_top(Sprite);
 
     draw_sprite(Sprite, 0, DrawX, DrawY);
 
@@ -237,13 +243,19 @@ DrawHudContent = function()
     var X = MarginX;
     var IconW = 0;
 
-    //Izquierda, fila 1: vidas y corazones (el escudo se superpone a la salud)
-var LivesWidth = MeasureText(LivesPrefix + string_repeat("0", CounterDigits));
+    //Izquierda: icono de vidas alto, centrado a lo largo de las dos filas
+    var LivesAreaHeight = RowHeight * 2 + RowGap;
+    var LivesWidth = MeasureText(LivesPrefix + string_repeat("0", CounterDigits));
 
-IconW = DrawIcon(SprLives, X, Row1Y);
-DrawLabel(X + IconW + TextGap, Row1Y, LivesPrefix + string(Game.Lives));
+    IconW = DrawIcon(SprLives, X, Row1Y + LivesIconOffsetY, LivesAreaHeight);
 
-X += IconW + TextGap + LivesWidth + ElementGap;
+    //El resto de la zona izquierda empieza a la derecha del icono
+    var LeftContentX = X + IconW + TextGap;
+
+    //Fila 1: número de vidas y corazones (el escudo se superpone a la salud)
+    DrawLabel(LeftContentX, Row1Y, LivesPrefix + string(Game.Lives));
+
+    X = LeftContentX + LivesWidth + ElementGap;
 
     for (var HeartIndex = 0; HeartIndex < Data.MaxHp; HeartIndex += 1)
     {
@@ -262,11 +274,11 @@ X += IconW + TextGap + LivesWidth + ElementGap;
         X += DrawIcon(HeartSprite, X, Row1Y) + IconGap;
     }
 
-    //Izquierda, fila 2: monedas y diamantes
+    //Fila 2: monedas y diamantes
     var Icons = [SprCoin, SprDiamond];
     var Values = [Game.Coins, Game.Diamonds];
 
-    X = MarginX;
+    X = LeftContentX;
 
     for (var CounterIndex = 0; CounterIndex < 2; CounterIndex += 1)
     {
