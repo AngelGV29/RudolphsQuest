@@ -73,6 +73,14 @@ CheckVoid = function()
 
     //Coordenada propia del nivel o borde inferior de la habitación
     var VoidLimit = room_height;
+    
+    //Con cámara automática, el límite es el borde inferior de la vista
+    var CameraRef = instance_find(objCameraController, 0);
+
+    if (instance_exists(CameraRef) && CameraRef.AutoScrollEnabled)
+    {
+        VoidLimit = CameraRef.AutoScrollTopY + CameraRef.ViewHeight;
+    }
 
     if (VoidY >= 0)
     {

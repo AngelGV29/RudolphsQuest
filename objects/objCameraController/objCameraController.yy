@@ -27,7 +27,12 @@
   "physicsShape":1,
   "physicsShapePoints":[],
   "physicsStartAwake":true,
-  "properties":[],
+  "properties":[
+    {"$GMObjectProperty":"v2","%Name":"AutoScrollEnabled","filters":[],"listItems":[],"multiselect":false,"name":"AutoScrollEnabled","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"False","varType":3,},
+    {"$GMObjectProperty":"v2","%Name":"AutoScrollMaxSpeed","filters":[],"listItems":[],"multiselect":false,"name":"AutoScrollMaxSpeed","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"0.5","varType":0,},
+    {"$GMObjectProperty":"v2","%Name":"AutoScrollAccel","filters":[],"listItems":[],"multiselect":false,"name":"AutoScrollAccel","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"0.005","varType":0,},
+    {"$GMObjectProperty":"v2","%Name":"AutoScrollDelayFrames","filters":[],"listItems":[],"multiselect":false,"name":"AutoScrollDelayFrames","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"60","varType":0,},
+  ],
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,

@@ -400,6 +400,45 @@ if (HSpeed != 0)
     }
 }
 
+//Límites horizontales de la cámara (o de la room si no hay cámara)
+var ClampActive = ActionState != PLAYER_ACTION_STATE.DEAD;
+var ClampLeft = 0;
+var ClampRight = room_width;
+
+var ClampCamera = instance_find(objCameraController, 0);
+
+if (instance_exists(ClampCamera) && ClampCamera.Initialized)
+{
+    //Vista base (sin zoom), contenida en la room
+    ClampLeft = clamp(
+        ClampCamera.CenterX - ClampCamera.ViewWidth * 0.5,
+        0,
+        max(0, room_width - ClampCamera.ViewWidth)
+    );
+
+    ClampRight = min(room_width, ClampLeft + ClampCamera.ViewWidth);
+}
+
+ClampLeft = ceil(ClampLeft);
+ClampRight = floor(ClampRight);
+
+//Tratar los bordes como una pared, evaluados en cada paso
+if (ClampActive)
+{
+    if (HSpeed < 0 && bbox_left <= ClampLeft)
+    {
+        HSpeed = 0;
+        HSubPixel = 0;
+        WallBlocked = true;
+    }
+    else if (HSpeed > 0 && bbox_right + 1 >= ClampRight)
+    {
+        HSpeed = 0;
+        HSubPixel = 0;
+        WallBlocked = true;
+    }
+}
+
 //9. Convertir movimiento horizontal a píxeles
 HSubPixel += HSpeed;
 
@@ -428,6 +467,25 @@ if (MoveX != 0)
             WallBlocked = true;
             break;
         }
+    }
+}
+
+//Corregir si el jugador quedó fuera de los límites tras moverse
+if (ClampActive)
+{
+    if (bbox_left < ClampLeft)
+    {
+        x += ClampLeft - bbox_left;
+        HSpeed = max(HSpeed, 0);
+        HSubPixel = 0;
+        WallBlocked = true;
+    }
+    else if (bbox_right + 1 > ClampRight)
+    {
+        x -= bbox_right + 1 - ClampRight;
+        HSpeed = min(HSpeed, 0);
+        HSubPixel = 0;
+        WallBlocked = true;
     }
 }
 
