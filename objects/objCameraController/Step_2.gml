@@ -102,10 +102,33 @@ else if (HoldLastZone && !is_undefined(LastZoneBottomY))
 
 var DesiredY = ViewBottomY - ViewHeight * 0.5;
 
-//Al morir, centrar a Rudolph
-if (PlayerDead)
+//Desplazamiento vertical automático: la cámara sube sola hasta el borde superior de la room
+if (AutoScrollEnabled && !PlayerDead)
 {
-    DesiredY = Target.y + TargetOffsetY;
+    if (AutoScrollDelayTimer > 0)
+    {
+        AutoScrollDelayTimer -= 1;
+    }
+    else if (AutoScrollTopY > 0)
+    {
+        AutoScrollSpeed = min(AutoScrollSpeed + AutoScrollAccel, AutoScrollMaxSpeed);
+        AutoScrollTopY = max(0, AutoScrollTopY - AutoScrollSpeed);
+
+        if (AutoScrollTopY <= 0)
+        {
+            AutoScrollSpeed = 0;
+        }
+    }
+
+    DesiredY = AutoScrollTopY + ViewHeight * 0.5;
+}
+
+//Al morir con cámara automática, la vista no puede bajar más allá del punto donde se congeló
+if (PlayerDead && AutoScrollEnabled)
+{
+    var FrozenBottomY = AutoScrollTopY + ViewHeight;
+
+    DesiredY = min(DesiredY, FrozenBottomY - HalfHeight);
 }
 
 DesiredY = clamp(
@@ -151,7 +174,14 @@ else
     );
 
     CenterX = lerp(CenterX, DesiredX, FollowSpeedX);
-    CenterY = lerp(CenterY, DesiredY, FollowSpeed);
+    if (AutoScrollEnabled && !PlayerDead)
+    {
+        CenterY = DesiredY;
+    }
+    else
+    {
+        CenterY = lerp(CenterY, DesiredY, FollowSpeed);
+    }
 }
 
 //Esquina superior izquierda de la vista, sin salir de la habitación

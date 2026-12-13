@@ -5,8 +5,8 @@ CameraId = -1;
 Target = noone;
 
 //Tamaño lógico de la vista
-ViewWidth = 352;//384;
-ViewHeight = 198;//216;
+ViewWidth = 352;
+ViewHeight = 198;
 
 //Zona muerta horizontal alrededor del centro de la cámara (en píxeles)
 DeadZoneX = 64;
@@ -54,3 +54,14 @@ StartPulse = function()
     PulseTimer = PulseFrames;
 };
 
+//Desplazamiento vertical automático (nivel 3)
+if (!variable_instance_exists(id, "AutoScrollEnabled")) AutoScrollEnabled = false;
+if (!variable_instance_exists(id, "AutoScrollMaxSpeed")) AutoScrollMaxSpeed = 0.5; //px por paso
+if (!variable_instance_exists(id, "AutoScrollAccel")) AutoScrollAccel = 0.005; //px por paso al cuadrado
+if (!variable_instance_exists(id, "AutoScrollDelayFrames")) AutoScrollDelayFrames = 60; //pasos de espera antes de empezar
+if (!variable_instance_exists(id, "ClampPlayerToView")) ClampPlayerToView = false; //Impide que el jugador salga de los bordes horizontales de la vista
+AutoScrollSpeed = 0;
+AutoScrollDelayTimer = AutoScrollDelayFrames;
+
+//Borde superior de la vista base; empieza abajo y baja hasta 0
+AutoScrollTopY = max(0, room_height - ViewHeight);
