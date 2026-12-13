@@ -14,7 +14,7 @@ HasLifetime = false;
 //Sonido de recogida
 PickupSound = -1;
 
-image_speed = 0;
+image_speed = 1;
 
 //Conceder la vida y consumir incluso con vidas al máximo
 ApplyReward = function(Game, Player)
