@@ -163,6 +163,8 @@
     {"id":{"name":"rmLevelSelect","path":"rooms/rmLevelSelect/rmLevelSelect.yy",},},
     {"id":{"name":"rmMainMenu","path":"rooms/rmMainMenu/rmMainMenu.yy",},},
     {"id":{"name":"rmNivel1","path":"rooms/rmNivel1/rmNivel1.yy",},},
+    {"id":{"name":"rmNivel2","path":"rooms/rmNivel2/rmNivel2.yy",},},
+    {"id":{"name":"rmNivel3","path":"rooms/rmNivel3/rmNivel3.yy",},},
     {"id":{"name":"rmTest01","path":"rooms/rmTest01/rmTest01.yy",},},
     {"id":{"name":"rmTest02","path":"rooms/rmTest02/rmTest02.yy",},},
     {"id":{"name":"rmTest03","path":"rooms/rmTest03/rmTest03.yy",},},
@@ -313,8 +315,8 @@
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
-    {"roomId":{"name":"rmMainMenu","path":"rooms/rmMainMenu/rmMainMenu.yy",},},
     {"roomId":{"name":"rmNivel1","path":"rooms/rmNivel1/rmNivel1.yy",},},
+    {"roomId":{"name":"rmMainMenu","path":"rooms/rmMainMenu/rmMainMenu.yy",},},
     {"roomId":{"name":"rmTest07","path":"rooms/rmTest07/rmTest07.yy",},},
     {"roomId":{"name":"rmLevelSelect","path":"rooms/rmLevelSelect/rmLevelSelect.yy",},},
     {"roomId":{"name":"rmTest05","path":"rooms/rmTest05/rmTest05.yy",},},
@@ -324,6 +326,8 @@
     {"roomId":{"name":"rmTest01","path":"rooms/rmTest01/rmTest01.yy",},},
     {"roomId":{"name":"rmTest02","path":"rooms/rmTest02/rmTest02.yy",},},
     {"roomId":{"name":"rmTestBase","path":"rooms/rmTestBase/rmTestBase.yy",},},
+    {"roomId":{"name":"rmNivel2","path":"rooms/rmNivel2/rmNivel2.yy",},},
+    {"roomId":{"name":"rmNivel3","path":"rooms/rmNivel3/rmNivel3.yy",},},
   ],
   "templateType":"game",
   "TextureGroups":[

@@ -7,7 +7,7 @@ MaxRunSpeed = 3.5;
 AirMaxSpeed = MaxWalkSpeed;
 
 //Aceleración, frenado y giro en el suelo
-GroundAccel = 0.05
+GroundAccel = 0.05;
 GroundDecel = 0.2;
 GroundTurnAccel = 0.2;
 
