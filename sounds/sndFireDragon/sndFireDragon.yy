@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"sndFireDragon",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":0.7139229,
+  "exportDir":"",
+  "name":"sndFireDragon",
+  "parent":{
+    "name":"Disparo de fuego",
+    "path":"folders/Audio/Disparo de fuego.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"sndFireDragon.mp3",
+  "volume":1.0,
+}
