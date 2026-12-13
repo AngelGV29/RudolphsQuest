@@ -9,6 +9,7 @@ if (instance_number(objGame) > 1)
 
 persistent = true;
 SettingsAudioBoot();
+MusicBoot();
 SettingsInputBoot();
 //Evitar resolver dos veces una muerte en el mismo intento
 PlayerDeathProcessed = false;
@@ -120,6 +121,7 @@ RestartAttempt = function()
 {
     if (PlayerDeathProcessed) return;
     DiscardAttempt();
+    MusicStop(0)
     room_restart();
 };
 

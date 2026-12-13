@@ -1,4 +1,5 @@
 /// @description Carga una partida al entrar y comienza un intento nuevo
+MusicSetTrack(MusicTrackForRoom(room));
 
 ManagedLevel = false;
 if (variable_global_exists("ActiveLevelRoom"))
