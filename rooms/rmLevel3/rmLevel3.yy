@@ -1,16 +1,16 @@
 {
   "$GMRoom":"v1",
-  "%Name":"rmNivel3",
+  "%Name":"rmLevel3",
   "creationCodeFile":"",
   "inheritCode":false,
   "inheritCreationOrder":false,
   "inheritLayers":false,
   "instanceCreationOrder":[
-    {"name":"inst_618F57F3_2_1_1_1_1_3_1_1","path":"rooms/rmNivel3/rmNivel3.yy",},
-    {"name":"inst_61E34569_1_1_1_1_3_1_1","path":"rooms/rmNivel3/rmNivel3.yy",},
-    {"name":"inst_105CD8EF1_1_1_3_1_1","path":"rooms/rmNivel3/rmNivel3.yy",},
-    {"name":"inst_2391BD60_1_1_1_3_1_1","path":"rooms/rmNivel3/rmNivel3.yy",},
-    {"name":"inst_294B3AE1_1_3_1_1","path":"rooms/rmNivel3/rmNivel3.yy",},
+    {"name":"inst_618F57F3_2_1_1_1_1_3_1_1","path":"rooms/rmLevel3/rmLevel3.yy",},
+    {"name":"inst_61E34569_1_1_1_1_3_1_1","path":"rooms/rmLevel3/rmLevel3.yy",},
+    {"name":"inst_105CD8EF1_1_1_3_1_1","path":"rooms/rmLevel3/rmLevel3.yy",},
+    {"name":"inst_2391BD60_1_1_1_3_1_1","path":"rooms/rmLevel3/rmLevel3.yy",},
+    {"name":"inst_294B3AE1_1_3_1_1","path":"rooms/rmLevel3/rmLevel3.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -42,7 +42,7 @@
         ],"TileDataFormat":1,},"tilesetId":{"name":"tsCollision","path":"tilesets/tsCollision/tsCollision.yy",},"userdefinedDepth":false,"visible":true,"x":0,"y":0,},
     {"$GMRBackgroundLayer":"","%Name":"Background","animationFPS":15.0,"animationSpeedType":0,"colour":4278190080,"depth":1100,"effectEnabled":true,"effectType":null,"gridX":16,"gridY":16,"hierarchyFrozen":false,"hspeed":0.0,"htiled":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Background","properties":[],"resourceType":"GMRBackgroundLayer","resourceVersion":"2.0","spriteId":null,"stretch":false,"userdefinedAnimFPS":false,"userdefinedDepth":false,"visible":true,"vspeed":0.0,"vtiled":false,"x":0,"y":0,},
   ],
-  "name":"rmNivel3",
+  "name":"rmLevel3",
   "parent":{
     "name":"Nivel3",
     "path":"folders/Escenas/Rooms/Nivel3.yy",
