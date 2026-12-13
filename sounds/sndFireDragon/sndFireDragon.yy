@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"sndFireDragon",
   "parent":{
-    "name":"Disparo de fuego",
-    "path":"folders/Audio/Disparo de fuego.yy",
+    "name":"Sonidos",
+    "path":"folders/Entidades/Vivos/Dragon de bolsillo/Sonidos.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

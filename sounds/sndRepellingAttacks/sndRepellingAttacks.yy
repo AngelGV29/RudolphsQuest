@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"sndRepellingAttacks",
   "parent":{
-    "name":"Filo Puercospin",
-    "path":"folders/Audio/Filo Puercospin.yy",
+    "name":"Sonidos",
+    "path":"folders/Entidades/Vivos/Puercoespin malandrin/Sonidos.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

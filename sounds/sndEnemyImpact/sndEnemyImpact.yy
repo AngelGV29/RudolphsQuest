@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"sndEnemyImpact",
   "parent":{
-    "name":"Impacto enemigo",
-    "path":"folders/Audio/Impacto enemigo.yy",
+    "name":"Sonidos",
+    "path":"folders/Entidades/Vivos/Enemigo base/Sonidos.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

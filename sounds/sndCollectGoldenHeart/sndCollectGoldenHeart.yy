@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"sndCollectGoldenHeart",
   "parent":{
-    "name":"Recoger corazon dorado",
-    "path":"folders/Audio/Recoger corazon dorado.yy",
+    "name":"Sonidos",
+    "path":"folders/Entidades/No vivos/Recogibles/Corazon dorado/Sonidos.yy",
   },
   "preload":false,
   "resourceType":"GMSound",
