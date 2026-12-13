@@ -1,6 +1,6 @@
 {
   "$GMSound":"v2",
-  "%Name":"sndflutter",
+  "%Name":"sndFlutter",
   "audioGroupId":{
     "name":"audiogroup_default",
     "path":"audiogroups/audiogroup_default",
@@ -12,7 +12,7 @@
   "conversionMode":0,
   "duration":0.7655782,
   "exportDir":"",
-  "name":"sndflutter",
+  "name":"sndFlutter",
   "parent":{
     "name":"Aleteo",
     "path":"folders/Audio/Aleteo.yy",
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"sndflutter.mp3",
+  "soundFile":"sndFlutter.mp3",
   "volume":1.0,
 }

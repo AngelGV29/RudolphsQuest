@@ -10,7 +10,7 @@ CanBeHitByThrown = true;
 DropsDiamond = true;
 
 //Sonido al escupir la bola de fuego
-FireSpitSound = -1;
+FireSpitSound = sndFireDragon;
 
 //Recursos de los estados
 StateSpriteNormal = sprPocketDragonIdle;

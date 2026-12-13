@@ -12,7 +12,7 @@ CanBeHitByThrown = true;
 DropsDiamond = true;
 
 //Sonido al recibir el martillazo
-HammerHitSound = -1;
+HammerHitSound = sndRepellingAttacks;
 
 //Recursos de cada estado heredado
 StateSpriteNormal = sprRascalPorcupinePlaceholder;

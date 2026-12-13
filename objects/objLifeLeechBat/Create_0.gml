@@ -13,7 +13,7 @@ ContactDamage = 1;
 MoveSpeed = 0;
 
 //Sonido del aleteo al empezar a volar
-FlapSound = -1;
+FlapSound = sndFlutter;
 FlapVoice = -1;
 
 //Recursos de los estados generales
