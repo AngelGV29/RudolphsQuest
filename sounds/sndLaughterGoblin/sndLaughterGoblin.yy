@@ -1,6 +1,6 @@
 {
   "$GMSound":"v2",
-  "%Name":"sndLaughterLef",
+  "%Name":"sndLaughterGoblin",
   "audioGroupId":{
     "name":"audiogroup_default",
     "path":"audiogroups/audiogroup_default",
@@ -12,7 +12,7 @@
   "conversionMode":0,
   "duration":1.0130385,
   "exportDir":"",
-  "name":"sndLaughterLef",
+  "name":"sndLaughterGoblin",
   "parent":{
     "name":"Risilla Duende",
     "path":"folders/Audio/Risilla Duende.yy",
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"sndLaughterLef.mp3",
+  "soundFile":"sndLaughterGoblin.mp3",
   "volume":1.0,
 }

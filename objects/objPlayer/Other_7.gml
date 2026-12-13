@@ -24,3 +24,17 @@ if (
     image_index = image_number - 1;
     image_speed = 0;
 }
+
+//La animación de victoria se detiene en su último frame
+if (
+    ActionState == PLAYER_ACTION_STATE.VICTORY
+    && VictoryPhase == PLAYER_VICTORY_PHASE.ANIMATING
+    && sprite_index == VictorySprite
+)
+{
+    image_index = image_number - 1;
+    image_speed = 0;
+
+    VictoryPhase = PLAYER_VICTORY_PHASE.HOLDING;
+    VictoryTimer = VictoryHoldFrames;
+}

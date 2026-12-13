@@ -133,7 +133,8 @@ if (ActionState == PLAYER_ACTION_STATE.DEAD)
 //Determinar si el jugador puede controlar a Rudolph
 var CanControl =
     ActionState != PLAYER_ACTION_STATE.HURT
-    && ActionState != PLAYER_ACTION_STATE.DEAD;
+    && ActionState != PLAYER_ACTION_STATE.DEAD
+    && ActionState != PLAYER_ACTION_STATE.VICTORY;
 
 if (!CanControl)
 {
@@ -627,6 +628,16 @@ if (ActionState == PLAYER_ACTION_STATE.DEAD)
     exit;
 }
 
+//La victoria espera a tocar el suelo y luego usa un sprite completo
+if (ActionState == PLAYER_ACTION_STATE.VICTORY)
+{
+    UpdateVictory();
+
+    if (VictoryPhase != PLAYER_VICTORY_PHASE.FALLING)
+    {
+        exit;
+    }
+}
 
 //14. Determinar estado de animación
 var NewAnimationState;

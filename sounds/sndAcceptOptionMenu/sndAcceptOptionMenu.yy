@@ -1,6 +1,6 @@
 {
   "$GMSound":"v2",
-  "%Name":"sndAceptOptionMenu",
+  "%Name":"sndAcceptOptionMenu",
   "audioGroupId":{
     "name":"audiogroup_default",
     "path":"audiogroups/audiogroup_default",
@@ -12,7 +12,7 @@
   "conversionMode":0,
   "duration":0.2269161,
   "exportDir":"",
-  "name":"sndAceptOptionMenu",
+  "name":"sndAcceptOptionMenu",
   "parent":{
     "name":"Aceptar menu",
     "path":"folders/Audio/Aceptar menu.yy",
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"sndAceptOptionMenu.mp3",
+  "soundFile":"sndAcceptOptionMenu.mp3",
   "volume":1.0,
 }

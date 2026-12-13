@@ -85,6 +85,13 @@ DeathAnimationFinished = false;
 //Orientación fijada al recibir el golpe letal
 DeathFacing = Facing;
 
+//Victoria
+VictorySprite = sprPlayerVictoryComplete;
+VictorySound = sndLevelGoal;
+VictoryHoldFrames = 90; //Tiempo en el último frame (60 = 1 s)
+VictoryPhase = PLAYER_VICTORY_PHASE.FALLING;
+VictoryTimer = 0;
+VictoryFinished = false;
 
 //Duración de las fases del martillazo
 HammerStartupFrames = 6;
@@ -236,8 +243,11 @@ EvaluateHealth = function()
 //Agotar la salud y detener el movimiento sin aplicar retroceso
 DepleteHp = function()
 {
-    //No modificar una muerte que ya está en curso
-    if (ActionState == PLAYER_ACTION_STATE.DEAD)
+    //No modificar una muerte o victoria que ya está en curso
+    if (
+        ActionState == PLAYER_ACTION_STATE.DEAD
+        || ActionState == PLAYER_ACTION_STATE.VICTORY
+    )
     {
         return false;
     }
@@ -258,10 +268,95 @@ DepleteHp = function()
     return EvaluateHealth();
 };
 
+//Detener el control horizontal y esperar a tocar el suelo
+StartVictory = function()
+{
+    if (
+        ActionState == PLAYER_ACTION_STATE.DEAD
+        || ActionState == PLAYER_ACTION_STATE.VICTORY
+    )
+    {
+        return false;
+    }
+
+    DropCarriedEnemy();
+
+    ActionState = PLAYER_ACTION_STATE.VICTORY;
+    VictoryPhase = PLAYER_VICTORY_PHASE.FALLING;
+    VictoryTimer = VictoryHoldFrames;
+    VictoryFinished = false;
+
+    //Se conserva VSpeed: el impulso y la gravedad siguen su curso
+    HSpeed = 0;
+    HSubPixel = 0;
+
+    ThrowRecoveryTimer = 0;
+    HurtTimer = 0;
+    InvulnerabilityTimer = 0;
+    image_alpha = 1;
+
+    HammerActive = false;
+    HammerTimer = 0;
+
+    CoyoteTimer = 0;
+    JumpBufferTimer = 0;
+
+    return true;
+};
+
+UpdateVictory = function()
+{
+    switch (VictoryPhase)
+    {
+        case PLAYER_VICTORY_PHASE.FALLING:
+            if (OnGround && VSpeed >= 0)
+            {
+                VictoryPhase = PLAYER_VICTORY_PHASE.ANIMATING;
+
+                VSpeed = 0;
+                VSubPixel = 0;
+
+                sprite_index = VictorySprite;
+                image_index = 0;
+                image_speed = 1;
+                image_xscale = Facing;
+
+                UpperOverrideSprite = -1;
+                UpperOverrideFrame = 0;
+
+                if (VictorySound != -1)
+                {
+                    audio_play_sound(VictorySound, 1, false);
+                }
+            }
+            break;
+
+        case PLAYER_VICTORY_PHASE.HOLDING:
+            VictoryTimer -= 1;
+
+            if (VictoryTimer <= 0 && !VictoryFinished)
+            {
+                VictoryFinished = true;
+
+                var Level = instance_find(objLevelController, 0);
+
+                if (instance_exists(Level))
+                {
+                    Level.FinishLevelAfterVictory();
+                }
+            }
+            break;
+    }
+};
+
 //Aplicar daño de contacto o proyectil con su retroceso habitual
 TakeDamage = function(DamageAmount, SourceX)
 {
-    if (ActionState == PLAYER_ACTION_STATE.DEAD)
+    //Lo ignora si el jugador ya está muerto o ganó el nivel
+    if (
+        ActionState == PLAYER_ACTION_STATE.DEAD
+        || ActionState == PLAYER_ACTION_STATE.VICTORY
+    )
     {
         return false;
     }

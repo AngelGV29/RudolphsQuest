@@ -374,31 +374,31 @@ RemoveFromLevel = function(PermanentlyDefeated)
     RemovedFromLevel = true;
 
     //Representar una derrota real
-if (PermanentlyDefeated)
-{
-    EnemyState = ENEMY_STATE.DEFEATED;
-    DropDiamond();
-
-    if (DefeatSprite != -1)
+    if (PermanentlyDefeated)
     {
-        var DefeatEffect = instance_create_layer(
-            x,
-            y,
-            "Effects",
-            objEnemyDefeatEffect
-        );
-
-        DefeatEffect.sprite_index = DefeatSprite;
-        DefeatEffect.DurationFrames = DefeatFrames;
-
-        DefeatEffect.image_index = 0;
-        DefeatEffect.image_speed = 0;
-        DefeatEffect.image_xscale = 1;
-        DefeatEffect.image_yscale = 1;
-        DefeatEffect.image_alpha = 1;
-        DefeatEffect.image_blend = c_white;
+        EnemyState = ENEMY_STATE.DEFEATED;
+        DropDiamond();
+    
+        if (DefeatSprite != -1)
+        {
+            var DefeatEffect = instance_create_layer(
+                x,
+                y,
+                "Effects",
+                objEnemyDefeatEffect
+            );
+    
+            DefeatEffect.sprite_index = DefeatSprite;
+            DefeatEffect.DurationFrames = DefeatFrames;
+    
+            DefeatEffect.image_index = 0;
+            DefeatEffect.image_speed = 0;
+            DefeatEffect.image_xscale = 1;
+            DefeatEffect.image_yscale = 1;
+            DefeatEffect.image_alpha = 1;
+            DefeatEffect.image_blend = c_white;
+        }
     }
-}
 
     var Player = Carrier;
     Carrier = noone;
@@ -428,6 +428,36 @@ if (PermanentlyDefeated)
 
     instance_destroy();
 };
+
+//Retirar al enemigo al terminar el nivel: sin recompensa y sin efecto propio
+RemoveByLevelEnd = function()
+{
+    if (RemovedFromLevel)
+    {
+        return false;
+    }
+
+    DropsDiamond = false;
+    DefeatSprite = -1;
+    TerrainRecoveryFailed = false;
+
+    //Reutiliza la derrota real para notificar al generador y liberar al portador
+    RemoveFromLevel(true);
+
+    return true;
+};
+
+//Reproducir un sonido del enemigo (-1 = todavía sin sonido)
+PlayEnemySound = function(Sound, Gain = 1, Priority = 1)
+{
+    if (Sound == -1 || Sound == noone)
+    {
+        return -1;
+    }
+
+    return audio_play_sound(Sound, Priority, false, Gain);
+};
+
 //Procesa un impacto del martillo
 ReceiveHammerHit = function(AttackId, Attacker)
 {
