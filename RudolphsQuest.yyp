@@ -112,7 +112,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.0.0.16",
+    "IDEVersion":"2026.1.1.34",
   },
   "name":"RudolphsQuest",
   "resources":[
@@ -292,6 +292,7 @@
     {"id":{"name":"sprPlayerSkidLower","path":"sprites/sprPlayerSkidLower/sprPlayerSkidLower.yy",},},
     {"id":{"name":"sprPlayerSkidUpper","path":"sprites/sprPlayerSkidUpper/sprPlayerSkidUpper.yy",},},
     {"id":{"name":"sprPlayerThrowUpper","path":"sprites/sprPlayerThrowUpper/sprPlayerThrowUpper.yy",},},
+    {"id":{"name":"sprPlayerVictoryComplete","path":"sprites/sprPlayerVictoryComplete/sprPlayerVictoryComplete.yy",},},
     {"id":{"name":"sprPlayerWalkLower","path":"sprites/sprPlayerWalkLower/sprPlayerWalkLower.yy",},},
     {"id":{"name":"sprPlayerWalkUpper","path":"sprites/sprPlayerWalkUpper/sprPlayerWalkUpper.yy",},},
     {"id":{"name":"sprPocketDragonDefeated","path":"sprites/sprPocketDragonDefeated/sprPocketDragonDefeated.yy",},},
