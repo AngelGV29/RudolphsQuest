@@ -2,9 +2,9 @@
   "$GMSprite":"v2",
   "%Name":"sprLayerSky3",
   "bboxMode":0,
-  "bbox_bottom":91,
-  "bbox_left":0,
-  "bbox_right":479,
+  "bbox_bottom":178,
+  "bbox_left":2,
+  "bbox_right":334,
   "bbox_top":5,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -14,8 +14,8 @@
   "frames":[
     {"$GMSpriteFrame":"v1","%Name":"1319b3f8-fa6f-4b89-a91e-3bc87825b57a","name":"1319b3f8-fa6f-4b89-a91e-3bc87825b57a","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
-  "gridX":0,
-  "gridY":0,
+  "gridX":352,
+  "gridY":1,
   "height":270,
   "HTile":false,
   "layers":[

@@ -17,9 +17,9 @@ if (OnMainMenu || !variable_global_exists("ActiveSaveSlot"))
 
 WorldTitle = "Mundo 1";
 LevelCatalog = [
-    { Title: "Nivel 1", TargetRoom: rmTest05 },
-    { Title: "Nivel 2", TargetRoom: rmTest06 },
-    { Title: "Nivel 3", TargetRoom: rmTest04 }
+    { Title: "Nivel 1", TargetRoom: rmLevel1 },
+    { Title: "Nivel 2", TargetRoom: rmLevel2 },
+    { Title: "Nivel 3", TargetRoom: rmLevel3 }
 ];
 SelectedLevel = 0;
 Panel = MENU_PANEL.BASE;
