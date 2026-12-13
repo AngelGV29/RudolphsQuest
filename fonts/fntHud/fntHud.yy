@@ -138,6 +138,6 @@
     "name":"Default",
     "path":"texturegroups/Default",
   },
-  "TTFName":"C:\\RudolphsQuestShatteredCrown\\RudolphsQuest\\fonts\\fntHud\\Gamer.ttf",
+  "TTFName":"C:\\RudolphsQuestShatteredCrown\\RudolphsQuest\\fonts\\fntHud\\determination.ttf",
   "usesSDF":false,
 }
