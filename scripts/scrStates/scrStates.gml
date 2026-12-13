@@ -4,10 +4,9 @@ function scrStates(){
         NORMAL,
         HAMMER,
         THROWING,
-        SPIN_JUMP,
-        DASH,
         HURT,
-        DEAD 
+        DEAD,
+        VICTORY
     }
 
     enum PLAYER_ANIMATION_STATE
@@ -21,6 +20,13 @@ function scrStates(){
         FALL,
         SKID,
         HAMMER
+    }
+    
+    enum PLAYER_VICTORY_PHASE
+    {
+        FALLING,
+        ANIMATING,
+        HOLDING
     }
     
     enum ENEMY_STATE

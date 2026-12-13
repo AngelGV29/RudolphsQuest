@@ -12,6 +12,10 @@ DropsDiamond = true;
 ContactDamage = 1;
 MoveSpeed = 0;
 
+//Sonido del aleteo al empezar a volar
+FlapSound = -1;
+FlapVoice = -1;
+
 //Recursos de los estados generales
 StateSpriteNormal = sprLifeLeechBatIdle;
 StateMaskNormal = sprLifeLeechBatMask;
@@ -179,6 +183,9 @@ StartFlight = function(Player)
     sprite_index = FlySprite;
     image_index = 0;
     image_speed = FlyAnimSpeed;
+    
+    //Aleteo en el momento en que entra en vuelo
+    FlapVoice = PlayEnemySound(FlapSound);
 };
 
 //Actualizar únicamente el comportamiento normal
@@ -374,6 +381,17 @@ ChangeState = function(NewState)
     var PreviousState = EnemyState;
 
     var Changed = BaseChangeState(NewState);
+    
+        //Cortar el aleteo si deja de volar
+    if (Changed && NewState != ENEMY_STATE.NORMAL && FlapVoice != -1)
+    {
+        if (audio_is_playing(FlapVoice))
+        {
+            audio_stop_sound(FlapVoice);
+        }
+
+        FlapVoice = -1;
+    }
 
     if (
         Changed

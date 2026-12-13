@@ -9,6 +9,9 @@ CanBeHitByThrown = true;
 
 DropsDiamond = true;
 
+//Sonido al escupir la bola de fuego
+FireSpitSound = -1;
+
 //Recursos de los estados
 StateSpriteNormal = sprPocketDragonIdle;
 StateMaskNormal = sprPocketDragonMask;
@@ -72,6 +75,9 @@ ShootFire = function()
 
     var ShotY = y + MouthOffsetY;
 
+    //El sonido coincide con el cuadro que libera el fuego
+    PlayEnemySound(FireSpitSound);
+    
     var Shot = instance_create_layer(
         ShotX,
         ShotY,

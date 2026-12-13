@@ -50,6 +50,18 @@ TimeBonusPerSecond = 25;
 TimeBonusSeconds = 0;
 TimeBonusPoints = 0;
 
+CompletedElapsedSeconds = 0;
+
+//Limpieza al tocar la meta
+LevelEndClearRadius = 352; //Distancia desde Rudolph
+LevelEndClearPoints = 100;
+LevelEndClearSprite = sprLevelEndVanish;
+LevelEndClearFrames = 18;
+LevelEndClearSound = sndEnemyImpact;
+LevelEndClearSoundGain = 1;
+LevelEndClearMaxSounds = 4; //Máximo de reproducciones por limpieza
+LevelEndSoundsPlayed = 0;
+
 //Comprobar el límite de vacío del nivel
 CheckVoid = function()
 {
@@ -95,6 +107,129 @@ CheckVoid = function()
         TimerRunning = false;
     }
 };
+
+//Efecto de desaparición y puntaje en una posición
+SpawnLevelEndEffect = function(EffectX, EffectY)
+{
+    if (LevelEndClearSprite != -1)
+    {
+        var Vanish = instance_create_layer(EffectX, EffectY, "Effects", objEnemyDefeatEffect);
+
+        Vanish.sprite_index = LevelEndClearSprite;
+        Vanish.DurationFrames = LevelEndClearFrames;
+        Vanish.image_index = 0;
+        Vanish.image_speed = 0;
+        Vanish.image_xscale = 1;
+        Vanish.image_yscale = 1;
+        Vanish.image_alpha = 1;
+        Vanish.image_blend = c_white;
+    }
+    
+    var Points = instance_create_layer(EffectX, EffectY - 8, "Effects", objPickupTextEffect);
+
+    Points.EffectText = "+" + string(LevelEndClearPoints) + "pt";
+    Points.EffectColor = c_white;
+    
+    //Un sonido por objeto, con un máximo por limpieza
+    if (LevelEndSoundsPlayed < LevelEndClearMaxSounds)
+    {
+        audio_play_sound(LevelEndClearSound, 1, false, LevelEndClearSoundGain);
+        LevelEndSoundsPlayed += 1;
+    }
+};
+
+//Eliminar enemigos y recogibles con físicas cercanos a Rudolph
+ClearObjectsAtLevelEnd = function(Player)
+{
+    LevelEndSoundsPlayed = 0;
+    var Game = instance_find(objGame, 0);
+    var Enemies = [];
+    var Pickups = [];
+
+    var EnemyCount = instance_number(objEnemy);
+
+    for (var Index = 0; Index < EnemyCount; Index += 1)
+    {
+        var Enemy = instance_find(objEnemy, Index);
+
+        if (!instance_exists(Enemy) || Enemy.RemovedFromLevel)
+        {
+            continue;
+        }
+
+        if (point_distance(Enemy.x, Enemy.y, Player.x, Player.y) <= LevelEndClearRadius)
+        {
+            array_push(Enemies, Enemy);
+        }
+    }
+
+    var PickupCount = instance_number(objPickupPhysical);
+
+    for (var Index = 0; Index < PickupCount; Index += 1)
+    {
+        var Pickup = instance_find(objPickupPhysical, Index);
+
+        if (!instance_exists(Pickup) || Pickup.Collected)
+        {
+            continue;
+        }
+
+        if (point_distance(Pickup.x, Pickup.y, Player.x, Player.y) <= LevelEndClearRadius)
+        {
+            array_push(Pickups, Pickup);
+        }
+    }
+
+    var Cleared = 0;
+
+    for (var Index = 0; Index < array_length(Enemies); Index += 1)
+    {
+        var Target = Enemies[Index];
+
+        if (!instance_exists(Target))
+        {
+            continue;
+        }
+
+        var TargetX = (Target.bbox_left + Target.bbox_right) * 0.5;
+        var TargetY = (Target.bbox_top + Target.bbox_bottom) * 0.5;
+
+        if (Target.RemoveByLevelEnd())
+        {
+            SpawnLevelEndEffect(TargetX, TargetY);
+            Cleared += 1;
+        }
+    }
+
+    for (var Index = 0; Index < array_length(Pickups); Index += 1)
+    {
+        var Target = Pickups[Index];
+
+        if (!instance_exists(Target))
+        {
+            continue;
+        }
+
+        var TargetX = (Target.bbox_left + Target.bbox_right) * 0.5;
+        var TargetY = (Target.bbox_top + Target.bbox_bottom) * 0.5;
+
+        //Evitar que se recoja en el mismo cuadro
+        Target.Collected = true;
+        with (Target)
+        {
+            instance_destroy();
+        }
+
+        SpawnLevelEndEffect(TargetX, TargetY);
+        Cleared += 1;
+    }
+
+    if (Cleared > 0 && instance_exists(Game))
+    {
+        Game.AddScore(Cleared * LevelEndClearPoints);
+    }
+};
+
 
 //Registrar una victoria y conceder su bonificación una sola vez
 CompleteLevel = function()
@@ -145,9 +280,39 @@ CompleteLevel = function()
         TimeBonusSeconds
         * TimeBonusPerSecond;
 
-    Game.AddScore(TimeBonusPoints);
+     Game.AddScore(TimeBonusPoints);
+
+    //Guardar el tiempo del intento: el cambio de room espera a la animación
     var StepsPerSecond = max(1, game_get_speed(gamespeed_fps));
-    Game.FinishSavedLevel(ceil((AttemptSteps + 1) / StepsPerSecond));
+    CompletedElapsedSeconds = ceil((AttemptSteps + 1) / StepsPerSecond);
+
+    //La música del nivel se detiene al tocar la meta
+    MusicStop(300);
+
+    Player.StartVictory();
+    ClearObjectsAtLevelEnd(Player);
+
+    return true;
+};
+
+//Continuar el flujo normal una vez terminada la animación de victoria
+FinishLevelAfterVictory = function()
+{
+    var Game = instance_find(objGame, 0);
+
+    if (!instance_exists(Game))
+    {
+        return false;
+    }
+
+    //Rooms de prueba sin nivel gestionado: reiniciar en lugar de quedarse congelado
+    if (!Game.ManagedLevel)
+    {
+        room_restart();
+        return true;
+    }
+
+    Game.FinishSavedLevel(CompletedElapsedSeconds);
 
     return true;
 };

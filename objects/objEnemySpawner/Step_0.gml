@@ -7,6 +7,13 @@ if (Player == noone)
     exit;
 }
 
+var EndLevel = instance_find(objLevelController, 0);
+
+if (instance_exists(EndLevel) && EndLevel.LevelCompleted)
+{
+    exit;
+}
+
 if (Defeated)
 {
     exit;

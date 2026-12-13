@@ -11,6 +11,9 @@ CanBeCarried = false;
 CanBeHitByThrown = true;
 DropsDiamond = true;
 
+//Sonido al recibir el martillazo
+HammerHitSound = -1;
+
 //Recursos de cada estado heredado
 StateSpriteNormal = sprRascalPorcupinePlaceholder;
 StateMaskNormal = sprRascalPorcupineMask;
@@ -259,6 +262,9 @@ ReceiveHammerHit = function(AttackId, Attacker)
         return false;
     }
 
+    //El golpe fue aceptado: suena aunque ya estuviera erizado
+    PlayEnemySound(HammerHitSound);
+    
     StartBlockReaction();
 
     return true;

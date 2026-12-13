@@ -1,7 +1,13 @@
 /// @description Dibuja al jugador y la hitbox de prueba
 
-//La muerte reemplaza toda la composición del jugador
-if (ActionState == PLAYER_ACTION_STATE.DEAD)
+//La muerte y victoria reemplazan toda la composición del jugador
+if (
+    ActionState == PLAYER_ACTION_STATE.DEAD
+    || (
+        ActionState == PLAYER_ACTION_STATE.VICTORY
+        && VictoryPhase != PLAYER_VICTORY_PHASE.FALLING
+    )
+)
 {
     draw_self();
     exit;
