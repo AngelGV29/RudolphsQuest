@@ -12,8 +12,8 @@
   "name":"objMenuController",
   "overriddenProperties":[],
   "parent":{
-    "name":"Controladores",
-    "path":"folders/Entidades/No vivos/Controladores.yy",
+    "name":"Menu",
+    "path":"folders/Entidades/No vivos/Controladores/Menu.yy",
   },
   "parentObjectId":null,
   "persistent":false,
