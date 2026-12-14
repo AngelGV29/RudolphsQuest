@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"sndCancelOptionMenu",
   "parent":{
-    "name":"Rechazar menu",
-    "path":"folders/Audio/Rechazar menu.yy",
+    "name":"Menu",
+    "path":"folders/Entidades/No vivos/Controladores/Menu.yy",
   },
   "preload":false,
   "resourceType":"GMSound",
