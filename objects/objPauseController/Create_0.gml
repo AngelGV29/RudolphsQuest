@@ -42,7 +42,7 @@ CanPause = function()
     var Player = instance_find(objPlayer, 0);
     var Level = instance_find(objLevelController, 0);
     return instance_exists(Player) && Player.ActionState != PLAYER_ACTION_STATE.DEAD
-        && Player.Hp > 0 && instance_exists(Level) && !Level.LevelCompleted;
+        && Player.Hp > 0 && instance_exists(Level) && !Level.LevelCompleted && !TransitionBusy();
 };
 
 SetVolume = function(Index, Value)

@@ -22,5 +22,5 @@
   "resourceVersion":"2.0",
   "sampleRate":44100,
   "soundFile":"sndMusicLevel3.ogg",
-  "volume":0.15,
+  "volume":0.8,
 }
