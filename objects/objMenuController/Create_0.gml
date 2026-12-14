@@ -26,7 +26,13 @@ Panel = MENU_PANEL.BASE;
 SlotMode = MENU_SLOTS.MANAGE;
 SlotsReturnPanel = MENU_PANEL.BASE;
 Focus = 0;
-BaseFocus = 0;
+if (!OnMainMenu && global.ActiveSaveSlot != 0) Focus = 3;
+BaseFocus = Focus;
+ExitDelay = -1;
+ExitAfterSound = function()
+{
+    ExitDelay = 0.25;
+};
 ManagerFocus = 0;
 SelectedSlot = 0;
 CopySource = 0;
@@ -46,7 +52,7 @@ SettingsSoundDelay = 0;
 SettingsNames = ["Izquierda", "Derecha", "Correr", "Saltar",
     "Martillazo", "Recoger / lanzar", "Lanzamiento alto", "Pausa"];
 SettingsPadNames = ["Correr", "Saltar", "Martillazo", "Recoger / lanzar", "Pausa"];
-SettingsTabs = ["Video y sonido", "Mouse y teclado", "Mando"];
+SettingsTabs = ["Vídeo y sonido", "Mouse y teclado", "Mando"];
 CaptureKeys = SettingsKeys();
 CapturePad = SettingsPadButtons();
 
@@ -114,10 +120,10 @@ SettingsButtons = function()
         if (PadTab) Bindings = global.GameSettings.Pad;
         for (var Index = 0; Index < array_length(Bindings); Index++)
         {
-            var RowY = 132 + Index * 20;
+            var RowY = 128 + Index * 20;
             var Label = SettingsBindingLabel(Bindings[Index], PadTab);
             if (CaptureAction == Index) Label = "Pulsa un control...";
-            array_push(Buttons, MakeButton(Label, 328, RowY, 152, 18));
+            array_push(Buttons, MakeButton(Label, 328, RowY, 152, 19));
         }
     }
     return Buttons;
@@ -212,10 +218,11 @@ ActivateSettings = function()
 UpdateBindingCapture = function()
 {
     var Cancel = keyboard_check_pressed(vk_escape);
-    if (SettingsTab == 2 && mouse_check_button_pressed(mb_left))
+    if (mouse_check_button_pressed(mb_left))
         Cancel = Cancel || point_in_rectangle(device_mouse_x_to_gui(0), device_mouse_y_to_gui(0), 108, 63, 206, 88);
     if (Cancel)
     {
+        MenuSound(true);
         CaptureAction = -1;
         Notice = "";
         return;
@@ -264,6 +271,7 @@ UpdateBindingCapture = function()
         SwapName = Names[Used];
     }
     Bindings[Index] = Code;
+    MenuSound();
     if (SettingsTab == 1) global.GameSettings.Keys = Bindings;
     else global.GameSettings.Pad = Bindings;
     CaptureAction = -1;
@@ -424,6 +432,7 @@ BumperNavigate = function(Direction)
             if (SettingsPicker) return false;
             SettingsTab = (SettingsTab + Direction + 3) mod 3;
             Focus = SettingsTab + 1;
+            MenuSound(Direction < 0);
             return true;
 
         case MENU_PANEL.CONFIRM:
@@ -481,6 +490,8 @@ UseSlot = function(Slot, Data)
     {
         Panel = MENU_PANEL.BASE;
         Focus = 3;
+        BaseFocus = Focus;
+        SelectedLevel = 0;
         Notice = "Partida " + string(Slot) + " cargada.";
     }
 };
@@ -504,8 +515,18 @@ OverwriteText = function(Slot)
     return "El contenido del slot " + string(Slot) + " se perderá.";
 };
 
-Activate = function()
+Activate = function(BackInput = false)
 {
+    // Una sola respuesta por acción, incluso cuando se cierran varios paneles.
+    if (Panel == MENU_PANEL.SETTINGS && SettingsTab == 0 && !SettingsPicker && Focus >= 7) return;
+    if (Panel == MENU_PANEL.SLOTS && SlotMode == MENU_SLOTS.MANAGE
+        && Focus >= 1 && Focus <= 4 && SelectedSlot == Focus
+        && SlotEntries[Focus - 1].State != SAVE_SLOT_STATE.VALID) return;
+    var GoingBack = BackInput || (Panel == MENU_PANEL.CONFIRM && Focus == 1);
+    if (Focus == 0 && (Panel == MENU_PANEL.SLOTS || Panel == MENU_PANEL.SETTINGS
+        || Panel == MENU_PANEL.LEVEL_DETAILS || Panel == MENU_PANEL.GAME_OVER
+        || (Panel == MENU_PANEL.BASE && !OnMainMenu))) GoingBack = true;
+    MenuSound(GoingBack);
     Notice = "";
     switch (Panel)
     {
@@ -522,7 +543,7 @@ Activate = function()
                     CaptureAction = -1;
                     Focus = 0;
                 }
-                else Ask("Salir del juego", "¿Quieres cerrar Rudolph's Quest?", function() { game_end(); });
+                else Ask("Salir del juego", "¿Quieres cerrar Rudolph's Quest?", ExitAfterSound);
             }
             else if (Focus == 0)
                 Ask("Volver al inicio", "Se perderán los cambios sin guardar.", function() { room_goto(rmMainMenu); });
@@ -706,7 +727,8 @@ DrawButtons = function(Buttons, Highlight, LevelCards = false)
         draw_set_color(FillColor);
         draw_rectangle(Button.Left + 2, Button.Top + 2, Button.Right - 2, Button.Bottom - 2, false);
         draw_set_color(LabelColor);
-        draw_text(CenterX, CenterY, Button.Label);
+        MenuText(CenterX, CenterY, Button.Label, Button.Right - Button.Left - 12,
+            Button.Bottom - Button.Top - 5);
     }
 };
 
@@ -734,9 +756,10 @@ DrawLevelCard = function(Button, Index, BorderColor)
     draw_set_color(FillColor);
     draw_rectangle(Button.Left + 2, Button.Top + 2, Button.Right - 2, Button.Bottom - 25, false);
     draw_set_color(c_white);
-    draw_text_transformed(CenterX, Button.Top + 27, string(Index + 1), 1.5, 1.5, 0);
-    draw_text(CenterX, Button.Top + 54, Status);
-    draw_text(CenterX, Button.Bottom - 10, Button.Label);
+    var InnerWidth = Button.Right - Button.Left - 14;
+    MenuText(CenterX, Button.Top + 25, string(Index + 1), InnerWidth, 32, 32);
+    MenuText(CenterX, Button.Top + 54, Status, InnerWidth);
+    MenuText(CenterX, Button.Bottom - 10, Button.Label, InnerWidth);
 };
 
 FormatLevelRecord = function(Value, Unit)

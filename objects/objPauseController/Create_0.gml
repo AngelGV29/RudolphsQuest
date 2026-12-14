@@ -74,6 +74,8 @@ FlushAudio = function()
 
 ActivatePauseRow = function()
 {
+    if (Focus == 3 || Focus == 4) return;
+    MenuSound();
     switch (Focus)
     {
         case 0:
@@ -109,7 +111,8 @@ PauseButton = function(Row, Selected)
 {
     PauseBox(Row, Selected);
     draw_set_color(c_white);
-    draw_text((Row.Left + Row.Right) * 0.5, (Row.Top + Row.Bottom) * 0.5, Row.Label);
+    MenuText((Row.Left + Row.Right) * 0.5, (Row.Top + Row.Bottom) * 0.5,
+        Row.Label, Row.Right - Row.Left - 14, Row.Bottom - Row.Top - 6);
 };
 
 PauseSlider = function(Row, Volume, Selected)
@@ -119,9 +122,9 @@ PauseSlider = function(Row, Volume, Selected)
     var ThumbX = TrackLeft + (TrackRight - TrackLeft) * Volume / 100;
     draw_set_color(c_white);
     draw_set_halign(fa_left);
-    draw_text(Row.Left + 10, CenterY, Row.Label);
+    MenuText(Row.Left + 10, CenterY, Row.Label, TrackLeft - Row.Left - 18);
     draw_set_halign(fa_right);
-    draw_text(Row.Right - 7, CenterY, string(Volume) + "%");
+    MenuText(Row.Right - 7, CenterY, string(Volume) + "%", Row.Right - TrackRight - 13);
     draw_set_halign(fa_center);
     draw_set_color(#0c1322);
     draw_rectangle(TrackLeft, CenterY - 3, TrackRight, CenterY + 3, false);

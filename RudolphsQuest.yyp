@@ -122,6 +122,7 @@
   "resources":[
     {"id":{"name":"fntExtraLive","path":"fonts/fntExtraLive/fntExtraLive.yy",},},
     {"id":{"name":"fntHud","path":"fonts/fntHud/fntHud.yy",},},
+    {"id":{"name":"fntMenu","path":"fonts/fntMenu/fntMenu.yy",},},
     {"id":{"name":"fntPickupReward","path":"fonts/fntPickupReward/fntPickupReward.yy",},},
     {"id":{"name":"objBlock","path":"objects/objBlock/objBlock.yy",},},
     {"id":{"name":"objBlockFragment","path":"objects/objBlockFragment/objBlockFragment.yy",},},
@@ -184,6 +185,7 @@
     {"id":{"name":"rmTestBase","path":"rooms/rmTestBase/rmTestBase.yy",},},
     {"id":{"name":"scrLevelProgress","path":"scripts/scrLevelProgress/scrLevelProgress.yy",},},
     {"id":{"name":"scrMusic","path":"scripts/scrMusic/scrMusic.yy",},},
+    {"id":{"name":"scrMenuUI","path":"scripts/scrMenuUI/scrMenuUI.yy",},},
     {"id":{"name":"scrPickups","path":"scripts/scrPickups/scrPickups.yy",},},
     {"id":{"name":"scrSaveSlots","path":"scripts/scrSaveSlots/scrSaveSlots.yy",},},
     {"id":{"name":"scrSettingsAudio","path":"scripts/scrSettingsAudio/scrSettingsAudio.yy",},},
