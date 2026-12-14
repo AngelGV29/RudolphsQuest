@@ -261,7 +261,12 @@
           1,0,-4,-2147483648,3,0,-2147483648,1489,-4,1496,-9,1448,2,1540,1541,-4,402,2,1536,1540,-12,1496,2,1544,
           1587,-8,-2147483648,1,1585,-10,1496,1,1497,-11,-2147483648,1,1495,-3,1496,
         ],"TileDataFormat":1,},"tilesetId":{"name":"tsMainObjects","path":"tilesets/tsMainObjects/tsMainObjects.yy",},"userdefinedDepth":false,"visible":true,"x":0,"y":0,},
-    {"$GMRTileLayer":"","%Name":"Decorations","depth":900,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Decorations","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":100,"SerialiseWidth":22,"TileCompressedData":[-2200,-2147483648,],"TileDataFormat":1,},"tilesetId":{"name":"tsMainObjects","path":"tilesets/tsMainObjects/tsMainObjects.yy",},"userdefinedDepth":false,"visible":true,"x":0,"y":0,},
+    {"$GMRTileLayer":"","%Name":"Decorations","depth":900,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Decorations","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":100,"SerialiseWidth":22,"TileCompressedData":[
+          -814,-2147483648,5,110,97,97,0,105,-9,-2147483648,7,149,105,0,98,98,-2147483648,111,-105,-2147483648,
+          -2,97,1,0,-44,-2147483648,3,102,0,106,-924,-2147483648,4,102,0,98,98,-23,-2147483648,5,146,147,-2147483648,
+          -2147483648,109,-23,-2147483648,1,107,-97,-2147483648,1,97,-18,-2147483648,2,109,0,-25,-2147483648,-3,
+          98,6,-2147483648,105,-2147483648,98,-2147483648,106,-6,-2147483648,1,110,-71,-2147483648,
+        ],"TileDataFormat":1,},"tilesetId":{"name":"tsMainObjects","path":"tilesets/tsMainObjects/tsMainObjects.yy",},"userdefinedDepth":false,"visible":true,"x":0,"y":0,},
     {"$GMRTileLayer":"","%Name":"BackgroundElements","depth":1000,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"BackgroundElements","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":100,"SerialiseWidth":22,"TileCompressedData":[
           -653,-2147483648,1,1447,-4,1448,1,1449,-6,-2147483648,3,1447,1448,1449,-7,-2147483648,1,1495,-4,1496,
           1,1497,-6,-2147483648,3,1495,1496,1497,-7,-2147483648,1,1495,-4,1496,1,1497,-6,-2147483648,3,1495,1496,
