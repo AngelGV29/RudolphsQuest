@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"sndAcceptOptionMenu",
   "parent":{
-    "name":"Aceptar menu",
-    "path":"folders/Audio/Aceptar menu.yy",
+    "name":"Menu",
+    "path":"folders/Entidades/No vivos/Controladores/Menu.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

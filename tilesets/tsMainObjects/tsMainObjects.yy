@@ -1,23 +1,26 @@
 {
   "$GMTileSet":"v1",
-  "%Name":"tsTerrain",
+  "%Name":"tsMainObjects",
   "autoTileSets":[],
   "macroPageTiles":{
     "SerialiseHeight":0,
     "SerialiseWidth":0,
     "TileSerialiseData":[],
   },
-  "name":"tsTerrain",
-  "out_columns":0,
+  "name":"tsMainObjects",
+  "out_columns":48,
   "out_tilehborder":2,
   "out_tilevborder":2,
   "parent":{
-    "name":"Terreno solido y semisolido",
-    "path":"folders/Entidades/No vivos/Bloques/Terreno solido y semisolido.yy",
+    "name":"Sprites",
+    "path":"folders/Sprites.yy",
   },
   "resourceType":"GMTileSet",
   "resourceVersion":"2.0",
-  "spriteId":null,
+  "spriteId":{
+    "name":"sprMainObjects",
+    "path":"sprites/sprMainObjects/sprMainObjects.yy",
+  },
   "spriteNoExport":false,
   "textureGroupId":{
     "name":"Default",
@@ -31,5 +34,5 @@
   "tileWidth":16,
   "tilexoff":0,
   "tileyoff":0,
-  "tile_count":0,
+  "tile_count":2304,
 }
