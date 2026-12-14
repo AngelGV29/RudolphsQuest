@@ -1,4 +1,6 @@
 /// @description Carga una partida al entrar y comienza un intento nuevo
+TransitionRoomStart();
+
 MusicSetTrack(MusicTrackForRoom(room));
 
 ManagedLevel = false;

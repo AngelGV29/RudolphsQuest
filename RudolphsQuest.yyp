@@ -114,7 +114,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.1.1.34",
+    "IDEVersion":"2026.0.0.16",
   },
   "name":"RudolphsQuest",
   "resources":[
@@ -190,6 +190,7 @@
     {"id":{"name":"scrSettingsControls","path":"scripts/scrSettingsControls/scrSettingsControls.yy",},},
     {"id":{"name":"scrStates","path":"scripts/scrStates/scrStates.yy",},},
     {"id":{"name":"scrTerrainCollision","path":"scripts/scrTerrainCollision/scrTerrainCollision.yy",},},
+    {"id":{"name":"scrTransition","path":"scripts/scrTransition/scrTransition.yy",},},
     {"id":{"name":"sndAcceptOptionMenu","path":"sounds/sndAcceptOptionMenu/sndAcceptOptionMenu.yy",},},
     {"id":{"name":"sndAttackPlayer","path":"sounds/sndAttackPlayer/sndAttackPlayer.yy",},},
     {"id":{"name":"sndBlockActivate","path":"sounds/sndBlockActivate/sndBlockActivate.yy",},},

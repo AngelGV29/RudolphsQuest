@@ -517,6 +517,7 @@ OverwriteText = function(Slot)
 
 Activate = function(BackInput = false)
 {
+    if (TransitionBusy()) return;
     // Una sola respuesta por acción, incluso cuando se cierran varios paneles.
     if (Panel == MENU_PANEL.SETTINGS && SettingsTab == 0 && !SettingsPicker && Focus >= 7) return;
     if (Panel == MENU_PANEL.SLOTS && SlotMode == MENU_SLOTS.MANAGE
@@ -595,7 +596,7 @@ Activate = function(BackInput = false)
                 global.ActiveLevelNumber = SelectedLevel + 1;
                 global.ActiveLevelRoom = LevelCatalog[SelectedLevel].TargetRoom;
                 global.BeginSavedLevel = true;
-                room_goto(LevelCatalog[SelectedLevel].TargetRoom);
+                TransitionGoto(LevelCatalog[SelectedLevel].TargetRoom);
             }
             break;
         case MENU_PANEL.SLOTS:
