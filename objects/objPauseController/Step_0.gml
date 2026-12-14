@@ -44,6 +44,7 @@ if (State == PAUSE_STATE.CONFIRM && Bumper != 0)
 
 if (Toggle || Back)
 {
+    MenuSound(true);
     if (State == PAUSE_STATE.CONFIRM)
         State = PAUSE_STATE.OPEN;
     else
@@ -109,6 +110,7 @@ if (State == PAUSE_STATE.CONFIRM)
 {
     if (Accept || (Click && Hit != -1))
     {
+        MenuSound(ConfirmFocus == 1);
         if (ConfirmFocus == 0) Queued = ConfirmAction;
         else State = PAUSE_STATE.OPEN;
     }

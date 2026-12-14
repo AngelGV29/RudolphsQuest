@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"sndFlutter",
   "parent":{
-    "name":"Aleteo",
-    "path":"folders/Audio/Aleteo.yy",
+    "name":"Sonidos",
+    "path":"folders/Entidades/Vivos/Murcielago chupavida/Sonidos.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"sndEnemyHitted",
   "parent":{
-    "name":"Martillo Impacto",
-    "path":"folders/Audio/Martillo Impacto.yy",
+    "name":"Ataque",
+    "path":"folders/Entidades/Vivos/Rudolph/Sonidos/Ataque.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

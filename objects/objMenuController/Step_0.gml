@@ -1,5 +1,11 @@
 /// @description Navega solo por los controles habilitados del panel activo
 CursorMenuUpdate();
+if (ExitDelay >= 0)
+{
+    ExitDelay -= delta_time / 1000000;
+    if (ExitDelay <= 0) game_end();
+    exit;
+}
 if (SettingsResizeSteps > 0)
 {
     SettingsResizeSteps--;
@@ -127,6 +133,7 @@ if (Back)
 {
     if (Panel == MENU_PANEL.SETTINGS && SettingsPicker)
     {
+        MenuSound(true);
         SettingsPicker = false;
         Focus = 5;
         exit;
@@ -135,14 +142,22 @@ if (Back)
     if (Panel == MENU_PANEL.VICTORY)
     {
         Focus = 0;
-        Activate();
+        Activate(true);
     }
-    else if (Panel != MENU_PANEL.BASE) ClosePanel();
-    else if (OnMainMenu) Ask("Salir del juego", "¿Quieres cerrar Rudolph's Quest?", function() { game_end(); });
+    else if (Panel != MENU_PANEL.BASE)
+    {
+        MenuSound(true);
+        ClosePanel();
+    }
+    else if (OnMainMenu)
+    {
+        MenuSound(true);
+        Ask("Salir del juego", "¿Quieres cerrar Rudolph's Quest?", ExitAfterSound);
+    }
     else
     {
         Focus = 0;
-        Activate();
+        Activate(true);
     }
     exit;
 }

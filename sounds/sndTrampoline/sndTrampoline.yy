@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"sndTrampoline",
   "parent":{
-    "name":"Trampolin",
-    "path":"folders/Audio/Trampolin.yy",
+    "name":"Sonidos",
+    "path":"folders/Entidades/No vivos/Bloques/Hongo trampolin/Sonidos.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

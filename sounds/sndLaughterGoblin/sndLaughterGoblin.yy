@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"sndLaughterGoblin",
   "parent":{
-    "name":"Risilla Duende",
-    "path":"folders/Audio/Risilla Duende.yy",
+    "name":"Sonidos",
+    "path":"folders/Entidades/Vivos/Duende salvaje/Sonidos.yy",
   },
   "preload":false,
   "resourceType":"GMSound",
