@@ -406,7 +406,7 @@
   "name":"rmTest01",
   "parent":{
     "name":"TestMoveSet",
-    "path":"folders/Escenas/Rooms/TestMoveSet.yy",
+    "path":"folders/Escenas/Rooms/Pruebas/TestMoveSet.yy",
   },
   "parentRoom":null,
   "physicsSettings":{

@@ -4,10 +4,9 @@ function scrStates(){
         NORMAL,
         HAMMER,
         THROWING,
-        SPIN_JUMP,
-        DASH,
         HURT,
-        DEAD 
+        DEAD,
+        VICTORY
     }
 
     enum PLAYER_ANIMATION_STATE
@@ -15,10 +14,19 @@ function scrStates(){
         IDLE,
         WALK,
         RUN,
-        JUMP,
+        JUMP_START,
+        JUMP_RISE,
+        JUMP_APEX,
         FALL,
         SKID,
         HAMMER
+    }
+    
+    enum PLAYER_VICTORY_PHASE
+    {
+        FALLING,
+        ANIMATING,
+        HOLDING
     }
     
     enum ENEMY_STATE
@@ -29,6 +37,27 @@ function scrStates(){
         THROWN,
         WAKING,
         DEFEATED
+    }
+    
+    enum PORCUPINE_BLOCK_PHASE
+    {
+        ENTER,
+        HOLD,
+        EXIT
+    }
+    
+    enum DRAGON_FIRE_PHASE
+    {
+        WAIT,
+        PREPARE,
+        SPIT
+    }
+    
+    enum BAT_PHASE
+    {
+        WAIT,
+        DROP,
+        FLY
     }
 
     enum THROW_MODE

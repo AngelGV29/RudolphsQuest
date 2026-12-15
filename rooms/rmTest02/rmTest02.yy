@@ -220,7 +220,7 @@
   "name":"rmTest02",
   "parent":{
     "name":"TestSpwanDespawnEnemies",
-    "path":"folders/Escenas/Rooms/TestSpwanDespawnEnemies.yy",
+    "path":"folders/Escenas/Rooms/Pruebas/TestSpwanDespawnEnemies.yy",
   },
   "parentRoom":null,
   "physicsSettings":{

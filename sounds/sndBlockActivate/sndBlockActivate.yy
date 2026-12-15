@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.4672109,
+  "duration":0.96351475,
   "exportDir":"",
   "name":"sndBlockActivate",
   "parent":{
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"sndBlockActivate.wav",
+  "soundFile":"sndBlockActivate.mp3",
   "volume":1.0,
 }

@@ -13,3 +13,6 @@ if (CameraId != -1)
 }
 
 Initialized = false;
+
+ZoomCurrent = 1;
+PulseTimer = 0;

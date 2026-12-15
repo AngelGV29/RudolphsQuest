@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.48852608,
+  "duration":0.30179137,
   "exportDir":"",
   "name":"sndPickUpTheEnemy",
   "parent":{
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"sndPickUpTheEnemy.mp3",
-  "volume":0.8,
+  "soundFile":"sndPickUpTheEnemy.wav",
+  "volume":1.0,
 }

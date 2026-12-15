@@ -19,6 +19,15 @@ VSpeed = 0;
 HSubPixel = 0;
 VSubPixel = 0;
 
+//Permitir movimiento sin colisiones con el terreno
+IgnoresTerrain = false;
+
+//Corregir también la posición al entrar al estado aplastado
+ResolveOnFlattened = false;
+
+//Retirada de seguridad si no existe espacio para recuperar colisiones
+TerrainRecoveryFailed = false;
+
 //Condiciones
 Facing = -1;
 OnGround = false;
@@ -41,7 +50,7 @@ DefeatSprite = -1;
 DefeatFrames = 18;
 
 //Duración del aplastamiento y la advertencia
-FlattenedFrames = 240; //4 segundos
+FlattenedFrames = 420; //7 segundos
 WakingFrames = 150; // 2.5 segundos
 
 //Capacidad y vínculo de carga
@@ -220,6 +229,8 @@ ChangeState = function(NewState)
     var PreviousVSpeed = VSpeed;
     var PreviousHSubPixel = HSubPixel;
     var PreviousVSubPixel = VSubPixel;
+    //Registrar el vínculo antes de que DetachCarrier lo elimine
+    var WasCarried = Carrier != noone;
 
     EnemyState = NewState;
     StateTimer = 0;
@@ -250,6 +261,50 @@ ChangeState = function(NewState)
         ThrowOwner = noone;
     }
     
+    //Corregir la posición al recuperar un estado físico
+    var ReleasedFromCarrier =
+        WasCarried
+        && Carrier == noone;
+    
+    var RestoredNormalMask =
+        NewState == ENEMY_STATE.NORMAL;
+    
+    var EnteredFlattened =
+        ResolveOnFlattened
+        && NewState == ENEMY_STATE.FLATTENED;
+    
+    if (
+        !IgnoresTerrain
+        && NewState != ENEMY_STATE.THROWN
+        && (
+            ReleasedFromCarrier
+            || RestoredNormalMask
+            || EnteredFlattened
+        )
+    )
+    {
+        var Positioned = ResolveSolidOverlap(id, 32);
+    
+        if (!Positioned)
+        {
+            Positioned = ResolveSolidOverlap(id, 64);
+        }
+    
+        if (Positioned)
+        {
+            HSubPixel = 0;
+            VSubPixel = 0;
+    
+            OnGround = CheckGround();
+        }
+    
+        //Solo los enemigos que solicitan esta protección
+        //se retiran si no existe ninguna posición utilizable
+        TerrainRecoveryFailed =
+            ResolveOnFlattened
+            && !Positioned;
+    }
+    
     //Mirar al jugador al terminar de despertar
     if (
        PreviousState == ENEMY_STATE.WAKING
@@ -268,7 +323,7 @@ ChangeState = function(NewState)
            }
            else
            {
-               Facing = -Player.Facing;
+               Facing = Player.Facing;
            }
        }
    
@@ -308,35 +363,42 @@ RemoveFromLevel = function(PermanentlyDefeated)
     {
         return;
     }
+    
+    //No conservar un enemigo físico encerrado sin espacio disponible
+    if (TerrainRecoveryFailed)
+    {
+        RemoveFromLevel(false);
+        exit;
+    }
 
     RemovedFromLevel = true;
 
     //Representar una derrota real
-if (PermanentlyDefeated)
-{
-    EnemyState = ENEMY_STATE.DEFEATED;
-    DropDiamond();
-
-    if (DefeatSprite != -1)
+    if (PermanentlyDefeated)
     {
-        var DefeatEffect = instance_create_layer(
-            x,
-            y,
-            "Effects",
-            objEnemyDefeatEffect
-        );
-
-        DefeatEffect.sprite_index = DefeatSprite;
-        DefeatEffect.DurationFrames = DefeatFrames;
-
-        DefeatEffect.image_index = 0;
-        DefeatEffect.image_speed = 0;
-        DefeatEffect.image_xscale = 1;
-        DefeatEffect.image_yscale = 1;
-        DefeatEffect.image_alpha = 1;
-        DefeatEffect.image_blend = c_white;
+        EnemyState = ENEMY_STATE.DEFEATED;
+        DropDiamond();
+    
+        if (DefeatSprite != -1)
+        {
+            var DefeatEffect = instance_create_layer(
+                x,
+                y,
+                "Effects",
+                objEnemyDefeatEffect
+            );
+    
+            DefeatEffect.sprite_index = DefeatSprite;
+            DefeatEffect.DurationFrames = DefeatFrames;
+    
+            DefeatEffect.image_index = 0;
+            DefeatEffect.image_speed = 0;
+            DefeatEffect.image_xscale = 1;
+            DefeatEffect.image_yscale = 1;
+            DefeatEffect.image_alpha = 1;
+            DefeatEffect.image_blend = c_white;
+        }
     }
-}
 
     var Player = Carrier;
     Carrier = noone;
@@ -366,6 +428,36 @@ if (PermanentlyDefeated)
 
     instance_destroy();
 };
+
+//Retirar al enemigo al terminar el nivel: sin recompensa y sin efecto propio
+RemoveByLevelEnd = function()
+{
+    if (RemovedFromLevel)
+    {
+        return false;
+    }
+
+    DropsDiamond = false;
+    DefeatSprite = -1;
+    TerrainRecoveryFailed = false;
+
+    //Reutiliza la derrota real para notificar al generador y liberar al portador
+    RemoveFromLevel(true);
+
+    return true;
+};
+
+//Reproducir un sonido del enemigo (-1 = todavía sin sonido)
+PlayEnemySound = function(Sound, Gain = 1, Priority = 1)
+{
+    if (Sound == -1 || Sound == noone)
+    {
+        return -1;
+    }
+
+    return audio_play_sound(Sound, Priority, false, Gain);
+};
+
 //Procesa un impacto del martillo
 ReceiveHammerHit = function(AttackId, Attacker)
 {
@@ -709,4 +801,10 @@ ReceiveBlockBump = function(Impulse)
     OnGround = false;
 
     return true;
+};
+
+//Aviso opcional de un bloque activado en la habitación
+ReceiveBlockAlert = function(Block)
+{
+    return false;
 };
