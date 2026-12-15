@@ -17,6 +17,9 @@ if (
     exit;
 }
 
+//Espera por la transición
+if (GameplayLocked()) exit;
+
 //Evaluar la muerte por vacío
 CheckVoid();
 

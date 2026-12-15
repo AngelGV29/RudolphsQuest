@@ -308,7 +308,7 @@ FinishLevelAfterVictory = function()
     //Rooms de prueba sin nivel gestionado: reiniciar en lugar de quedarse congelado
     if (!Game.ManagedLevel)
     {
-        room_restart();
+        TransitionRestart();
         return true;
     }
 

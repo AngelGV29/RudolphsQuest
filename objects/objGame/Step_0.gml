@@ -1,3 +1,4 @@
+TransitionUpdate();
 RumbleUpdate();
 MusicUpdate();
 

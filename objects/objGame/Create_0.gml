@@ -11,6 +11,7 @@ persistent = true;
 SettingsAudioBoot();
 MusicBoot();
 SettingsInputBoot();
+TransitionBoot();
 //Evitar resolver dos veces una muerte en el mismo intento
 PlayerDeathProcessed = false;
 ManagedLevel = false;
@@ -122,7 +123,7 @@ RestartAttempt = function()
     if (PlayerDeathProcessed) return;
     DiscardAttempt();
     MusicStop(0)
-    room_restart();
+    TransitionRestart();
 };
 
 LeaveAttempt = function()
@@ -135,7 +136,7 @@ LeaveAttempt = function()
     global.ActiveSaveData.Lives = Lives;
     global.ActiveLevelNumber = 0;
     global.ActiveLevelRoom = noone;
-    room_goto(rmLevelSelect);
+    TransitionGoto(rmLevelSelect);
 };
 
 CollectEmerald = function(EmeraldId)
@@ -172,7 +173,7 @@ FinishSavedLevel = function(ElapsedSeconds)
     global.PendingLevelOutcome = { GameOver: false, Saved: Saved, Attempt: Attempt, Marks: Marks };
     global.ActiveLevelNumber = 0;
     global.ActiveLevelRoom = noone;
-    room_goto(rmLevelSelect);
+    TransitionGoto(rmLevelSelect);
 };
 
 //Añadir puntaje acumulado y del intento
@@ -338,7 +339,7 @@ GameOver = function()
         global.PendingLevelOutcome = { GameOver: true };
         global.ActiveLevelNumber = 0;
         global.ActiveLevelRoom = noone;
-        room_goto(rmLevelSelect);
+        TransitionGoto(rmLevelSelect);
         return;
     }
     show_debug_message(
@@ -347,7 +348,7 @@ GameOver = function()
 
     ResetRun();
 
-    room_restart();
+    TransitionRestart();
 };
 
 
@@ -370,5 +371,5 @@ CompletePlayerDeath = function()
     }
 
     //Conservar acumulados y comenzar otro intento
-    room_restart();
+    TransitionRestart();
 };

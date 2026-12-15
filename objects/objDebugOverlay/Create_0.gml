@@ -1,5 +1,11 @@
 /// @description Inicializa las marcas de depuración
 
+if (!DEBUG_OVERLAY_ENABLED)
+{
+    instance_destroy();
+    exit;
+}
+
 if (instance_number(objDebugOverlay) > 1)
 {
     instance_destroy();

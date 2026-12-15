@@ -70,7 +70,7 @@ function SettingsInputBoot()
 {
     if (variable_global_exists("GameSettings")) return;
     global.GameSettings = {
-        Resolution: 2, Fullscreen: false,
+        Resolution: 2, Fullscreen: true,
         Keys: SettingsKeyDefaults(), Pad: SettingsPadDefaults()
     };
     var Data = SettingsReadFile("settings.json");

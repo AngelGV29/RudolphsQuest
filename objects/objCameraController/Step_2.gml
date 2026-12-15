@@ -105,7 +105,11 @@ var DesiredY = ViewBottomY - ViewHeight * 0.5;
 //Desplazamiento vertical automático: la cámara sube sola hasta el borde superior de la room
 if (AutoScrollEnabled && !PlayerDead)
 {
-    if (AutoScrollDelayTimer > 0)
+    if (GameplayLocked())
+    {
+        //Esperar a que termine la transición de entrada
+    }
+    else if (AutoScrollDelayTimer > 0)
     {
         AutoScrollDelayTimer -= 1;
     }

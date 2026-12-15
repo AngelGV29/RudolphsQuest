@@ -352,6 +352,8 @@ UpdateVictory = function()
 //Aplicar daño de contacto o proyectil con su retroceso habitual
 TakeDamage = function(DamageAmount, SourceX)
 {
+    if (GameplayLocked()) return false;
+        
     //Lo ignora si el jugador ya está muerto o ganó el nivel
     if (
         ActionState == PLAYER_ACTION_STATE.DEAD

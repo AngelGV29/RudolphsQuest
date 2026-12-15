@@ -134,7 +134,9 @@ if (ActionState == PLAYER_ACTION_STATE.DEAD)
 var CanControl =
     ActionState != PLAYER_ACTION_STATE.HURT
     && ActionState != PLAYER_ACTION_STATE.DEAD
-    && ActionState != PLAYER_ACTION_STATE.VICTORY;
+    && ActionState != PLAYER_ACTION_STATE.VICTORY
+    && !GameplayLocked();
+
 
 if (!CanControl)
 {
