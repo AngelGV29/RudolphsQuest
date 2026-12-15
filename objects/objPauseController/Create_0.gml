@@ -45,6 +45,12 @@ CanPause = function()
         && Player.Hp > 0 && instance_exists(Level) && !Level.LevelCompleted && !TransitionBusy();
 };
 
+//Sonido al pausar y al reanudar
+PauseSound = function()
+{
+    audio_play_sound(sndPause, 10, false);
+};
+
 SetVolume = function(Index, Value)
 {
     var Volume = round(clamp(Value, 0, 100));
@@ -75,7 +81,8 @@ FlushAudio = function()
 ActivatePauseRow = function()
 {
     if (Focus == 3 || Focus == 4) return;
-    MenuSound();
+    if (Focus == 0) PauseSound();
+    else MenuSound();
     switch (Focus)
     {
         case 0:
