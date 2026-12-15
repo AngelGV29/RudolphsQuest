@@ -1,7 +1,13 @@
 /// @description Dibuja al jugador y la hitbox de prueba
 
-//La muerte reemplaza toda la composición del jugador
-if (ActionState == PLAYER_ACTION_STATE.DEAD)
+//La muerte y victoria reemplazan toda la composición del jugador
+if (
+    ActionState == PLAYER_ACTION_STATE.DEAD
+    || (
+        ActionState == PLAYER_ACTION_STATE.VICTORY
+        && VictoryPhase != PLAYER_VICTORY_PHASE.FALLING
+    )
+)
 {
     draw_self();
     exit;
@@ -81,49 +87,4 @@ if (instance_exists(CarriedEnemy))
             image_alpha
         );
     }
-}
-
-//Dibuja la hitbox que abarca el martillazo
-if (ShowHammerHitbox && HammerActive)
-{
-    draw_set_alpha(0.35);
-    draw_set_color(c_red);
-
-    draw_rectangle(
-        HammerHitLeft,
-        HammerHitTop,
-        HammerHitRight,
-        HammerHitBottom,
-        false
-    );
-
-    draw_set_alpha(1);
-    draw_set_color(c_white);
-}
-
-//Mostrar la zona de recogida
-if (ShowPickupArea)
-{
-    draw_set_alpha(0.20);
-    draw_set_color(c_lime);
-
-    draw_rectangle(
-        bbox_left - PickupRange,
-        bbox_bottom - PickupHeight,
-        bbox_right + PickupRange,
-        bbox_bottom + PickupHeight,
-        false
-    ); 
-
-    draw_set_alpha(1);
-
-    draw_rectangle(
-        bbox_left - PickupRange,
-        bbox_bottom - PickupHeight,
-        bbox_right + PickupRange,
-        bbox_bottom + PickupHeight,
-        true
-    );
-
-    draw_set_color(c_white);
 }

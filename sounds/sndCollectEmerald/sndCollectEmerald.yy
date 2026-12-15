@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"sndCollectEmerald",
   "parent":{
-    "name":"Recoger esmeralda",
-    "path":"folders/Audio/Recoger esmeralda.yy",
+    "name":"Sonidos",
+    "path":"folders/Entidades/No vivos/Recogibles/Esmeralda/Sonidos.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

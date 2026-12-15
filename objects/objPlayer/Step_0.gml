@@ -3,33 +3,29 @@
 //1. Comprobar entradas
 
 //Caminar
-var LeftHeld = keyboard_check(ord("A"));
-var RightHeld = keyboard_check(ord("D"));
+var LeftHeld = GameActionActive(GAME_ACTION.LEFT);
+var RightHeld = GameActionActive(GAME_ACTION.RIGHT);
 
 //Correr
-var RunHeld = keyboard_check(vk_shift);
+var RunHeld = GameActionActive(GAME_ACTION.RUN);
 
 //Saltar
-var JumpHeld = keyboard_check(vk_space);
-var JumpPressed = keyboard_check_pressed(vk_space);
-var JumpReleased = keyboard_check_released(vk_space);
+var JumpHeld = GameActionActive(GAME_ACTION.JUMP);
+var JumpPressed = GameActionActive(GAME_ACTION.JUMP, true);
+var JumpReleased = PreviousJumpHeld && !JumpHeld;
+PreviousJumpHeld = JumpHeld;
 
 //Ataque con el martillo
-var HammerPressed = keyboard_check_pressed(ord("J")) || mouse_check_button_pressed(mb_left);
+var HammerPressed = GameActionActive(GAME_ACTION.HAMMER, true);
 
 //Recoger un enemigo
-var PickupPressed = keyboard_check_pressed(ord("K")) || mouse_check_button_pressed(mb_right);
+var PickupPressed = GameActionActive(GAME_ACTION.PICKUP, true);
 //Elegir el lanzamiento parabólico
-var ThrowUpHeld = keyboard_check(ord("W"));
+var ThrowUpHeld = GameActionActive(GAME_ACTION.THROW_UP);
 
 //Cálculos de dirección
 var MoveInput = RightHeld - LeftHeld;
 var InputMaxSpeed = 0;
-
-//TEMPORAL PARA PRUEBAS:
-if (keyboard_check_pressed(ord("R"))){
-    room_restart();
-}
 
 //Actualizar invulnerabilidad
 if (InvulnerabilityTimer > 0)
@@ -137,7 +133,10 @@ if (ActionState == PLAYER_ACTION_STATE.DEAD)
 //Determinar si el jugador puede controlar a Rudolph
 var CanControl =
     ActionState != PLAYER_ACTION_STATE.HURT
-    && ActionState != PLAYER_ACTION_STATE.DEAD;
+    && ActionState != PLAYER_ACTION_STATE.DEAD
+    && ActionState != PLAYER_ACTION_STATE.VICTORY
+    && !GameplayLocked();
+
 
 if (!CanControl)
 {
@@ -330,7 +329,7 @@ if (
 //6. Iniciar salto
 
 //Iniciar salto
-if (JumpBufferTimer > 0 && CoyoteTimer > 0)
+if (JumpBufferTimer > 0 && CoyoteTimer > 0 && !BounceActive)
 {
     audio_play_sound(sndJumpPlayer, 1, false);
     if (OnGround)
@@ -368,7 +367,7 @@ if (JumpBufferTimer > 0 && CoyoteTimer > 0)
 
 //7. Interrumpir salto al soltar Z
 
-if (JumpReleased && VSpeed < 0)
+if (JumpReleased && VSpeed < 0 && !BounceActive)
 {
     VSpeed *= JumpCutMultiplier;
 }
@@ -404,6 +403,45 @@ if (HSpeed != 0)
     }
 }
 
+//Límites horizontales de la cámara (o de la room si no hay cámara)
+var ClampActive = ActionState != PLAYER_ACTION_STATE.DEAD;
+var ClampLeft = 0;
+var ClampRight = room_width;
+
+var ClampCamera = instance_find(objCameraController, 0);
+
+if (instance_exists(ClampCamera) && ClampCamera.Initialized)
+{
+    //Vista base (sin zoom), contenida en la room
+    ClampLeft = clamp(
+        ClampCamera.CenterX - ClampCamera.ViewWidth * 0.5,
+        0,
+        max(0, room_width - ClampCamera.ViewWidth)
+    );
+
+    ClampRight = min(room_width, ClampLeft + ClampCamera.ViewWidth);
+}
+
+ClampLeft = ceil(ClampLeft);
+ClampRight = floor(ClampRight);
+
+//Tratar los bordes como una pared, evaluados en cada paso
+if (ClampActive)
+{
+    if (HSpeed < 0 && bbox_left <= ClampLeft)
+    {
+        HSpeed = 0;
+        HSubPixel = 0;
+        WallBlocked = true;
+    }
+    else if (HSpeed > 0 && bbox_right + 1 >= ClampRight)
+    {
+        HSpeed = 0;
+        HSubPixel = 0;
+        WallBlocked = true;
+    }
+}
+
 //9. Convertir movimiento horizontal a píxeles
 HSubPixel += HSpeed;
 
@@ -432,6 +470,25 @@ if (MoveX != 0)
             WallBlocked = true;
             break;
         }
+    }
+}
+
+//Corregir si el jugador quedó fuera de los límites tras moverse
+if (ClampActive)
+{
+    if (bbox_left < ClampLeft)
+    {
+        x += ClampLeft - bbox_left;
+        HSpeed = max(HSpeed, 0);
+        HSubPixel = 0;
+        WallBlocked = true;
+    }
+    else if (bbox_right + 1 > ClampRight)
+    {
+        x -= bbox_right + 1 - ClampRight;
+        HSpeed = min(HSpeed, 0);
+        HSubPixel = 0;
+        WallBlocked = true;
     }
 }
 
@@ -555,6 +612,7 @@ if (MoveY != 0)
 //13. Actualizar contacto con el suelo
 
 OnGround = CheckGround();
+if (VSpeed >= 0) BounceActive = false;
 //Recoger ítems después de resolver el movimiento
 CollectPickups(id, false);
 
@@ -572,6 +630,16 @@ if (ActionState == PLAYER_ACTION_STATE.DEAD)
     exit;
 }
 
+//La victoria espera a tocar el suelo y luego usa un sprite completo
+if (ActionState == PLAYER_ACTION_STATE.VICTORY)
+{
+    UpdateVictory();
+
+    if (VictoryPhase != PLAYER_VICTORY_PHASE.FALLING)
+    {
+        exit;
+    }
+}
 
 //14. Determinar estado de animación
 var NewAnimationState;
@@ -586,13 +654,37 @@ var IsSkidding =
 
 if (!OnGround)
 {
-    if (VSpeed < 0)
+    var Ascending = VSpeed < 0;
+
+    switch (AnimationState)
     {
-        NewAnimationState = PLAYER_ANIMATION_STATE.JUMP;
-    }
-    else
-    {
-        NewAnimationState = PLAYER_ANIMATION_STATE.FALL;
+        case PLAYER_ANIMATION_STATE.JUMP_START:
+            if (!Ascending) NewAnimationState = PLAYER_ANIMATION_STATE.JUMP_APEX;
+            else if (JumpAnimFinished) NewAnimationState = PLAYER_ANIMATION_STATE.JUMP_RISE;
+            else NewAnimationState = PLAYER_ANIMATION_STATE.JUMP_START;
+            break;
+
+        case PLAYER_ANIMATION_STATE.JUMP_RISE:
+            if (Ascending) NewAnimationState = PLAYER_ANIMATION_STATE.JUMP_RISE;
+            else NewAnimationState = PLAYER_ANIMATION_STATE.JUMP_APEX;
+            break;
+
+        case PLAYER_ANIMATION_STATE.JUMP_APEX:
+            if (Ascending) NewAnimationState = PLAYER_ANIMATION_STATE.JUMP_RISE;
+            else if (JumpAnimFinished) NewAnimationState = PLAYER_ANIMATION_STATE.FALL;
+            else NewAnimationState = PLAYER_ANIMATION_STATE.JUMP_APEX;
+            break;
+
+        case PLAYER_ANIMATION_STATE.FALL:
+            if (Ascending) NewAnimationState = PLAYER_ANIMATION_STATE.JUMP_RISE;
+            else NewAnimationState = PLAYER_ANIMATION_STATE.FALL;
+            break;
+
+        default:
+            //Venía de una animación de suelo: despegar o caer desde un borde
+            if (Ascending) NewAnimationState = PLAYER_ANIMATION_STATE.JUMP_START;
+            else NewAnimationState = PLAYER_ANIMATION_STATE.FALL;
+            break;
     }
 }
 else if (WallBlocked || !IsMoving)
@@ -619,6 +711,7 @@ else
 if (AnimationState != NewAnimationState)
 {
     AnimationState = NewAnimationState;
+    JumpAnimFinished = false;
 
     switch (AnimationState)
     {
@@ -637,9 +730,19 @@ if (AnimationState != NewAnimationState)
             MoveUpperSprite = sprPlayerRunUpper;
             break;
 
-        case PLAYER_ANIMATION_STATE.JUMP:
-            sprite_index = sprPlayerJumpLower;
-            MoveUpperSprite = sprPlayerJumpUpper;
+        case PLAYER_ANIMATION_STATE.JUMP_START:
+            sprite_index = sprPlayerJumpStartLower;
+            MoveUpperSprite = sprPlayerJumpStartUpper;
+            break;
+
+        case PLAYER_ANIMATION_STATE.JUMP_RISE:
+            sprite_index = sprPlayerJumpRiseLower;
+            MoveUpperSprite = sprPlayerJumpRiseUpper;
+            break;
+
+        case PLAYER_ANIMATION_STATE.JUMP_APEX:
+            sprite_index = sprPlayerJumpApexLower;
+            MoveUpperSprite = sprPlayerJumpApexUpper;
             break;
 
         case PLAYER_ANIMATION_STATE.FALL:

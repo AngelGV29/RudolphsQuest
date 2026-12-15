@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scrSaveSlots",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scrSaveSlots",
+  "parent":{"name":"Scripts","path":"folders/Scripts.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

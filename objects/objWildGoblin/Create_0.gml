@@ -9,6 +9,10 @@ CanBeCarried = true;
 CanBeHitByThrown = true;
 DropsDiamond = true;
 
+//Sonido al dañar al jugador
+DamageLaughSound = sndLaughterGoblin;
+DamageLaughGain = 1;
+
 //Recursos de cada estado
 StateSpriteNormal = sprWildGoblinPlaceholder;
 StateMaskNormal = sprWildGoblinMask;
@@ -48,6 +52,8 @@ OnWallHit = function()
 //Girar si dañó al jugador desde atrás
 OnPlayerDamaged = function(Player, PlayerSide)
 {
+    PlayEnemySound(DamageLaughSound, DamageLaughGain);
+    
     var HitFromBehind =
         PlayerSide == -Facing;
 

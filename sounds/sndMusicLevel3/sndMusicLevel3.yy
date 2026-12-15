@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"sndMusicLevel3",
+  "audioGroupId":{
+    "name":"audiogroup_music",
+    "path":"audiogroups/audiogroup_music",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":173.74843,
+  "exportDir":"",
+  "name":"sndMusicLevel3",
+  "parent":{
+    "name":"Nivel3",
+    "path":"folders/Escenas/Rooms/Nivel3.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"sndMusicLevel3.ogg",
+  "volume":0.8,
+}
