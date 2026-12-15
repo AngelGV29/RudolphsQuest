@@ -184,6 +184,7 @@
     {"id":{"name":"rmTest06","path":"rooms/rmTest06/rmTest06.yy",},},
     {"id":{"name":"rmTest07","path":"rooms/rmTest07/rmTest07.yy",},},
     {"id":{"name":"rmTestBase","path":"rooms/rmTestBase/rmTestBase.yy",},},
+    {"id":{"name":"scrDebug","path":"scripts/scrDebug/scrDebug.yy",},},
     {"id":{"name":"scrLevelProgress","path":"scripts/scrLevelProgress/scrLevelProgress.yy",},},
     {"id":{"name":"scrMenuUI","path":"scripts/scrMenuUI/scrMenuUI.yy",},},
     {"id":{"name":"scrMusic","path":"scripts/scrMusic/scrMusic.yy",},},
