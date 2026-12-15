@@ -4,7 +4,11 @@ else CursorMenuUpdate();
 var Toggle = GameActionActive(GAME_ACTION.PAUSE, true);
 if (State == PAUSE_STATE.RUNNING)
 {
-    if (Toggle && CanPause()) State = PAUSE_STATE.REQUESTED;
+    if (Toggle && CanPause())
+    {
+        State = PAUSE_STATE.REQUESTED;
+        PauseSound();
+    }
     exit;
 }
 if (State == PAUSE_STATE.REQUESTED || Queued != PAUSE_ACTION.NONE) exit;
@@ -44,11 +48,16 @@ if (State == PAUSE_STATE.CONFIRM && Bumper != 0)
 
 if (Toggle || Back)
 {
-    MenuSound(true);
     if (State == PAUSE_STATE.CONFIRM)
+    {
+        MenuSound(true);
         State = PAUSE_STATE.OPEN;
+    }
     else
+    {
+        PauseSound();
         Queued = PAUSE_ACTION.RESUME;
+    }
     exit;
 }
 
